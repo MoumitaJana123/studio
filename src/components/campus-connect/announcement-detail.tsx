@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -5,9 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Announcement } from '@/lib/types';
 import { format } from 'date-fns';
-import { Download, Sparkles, Loader2 } from 'lucide-react';
+import { Download, Sparkles, Loader2, Bookmark } from 'lucide-react';
 import { summarizeAnnouncement } from '@/app/actions';
 import { Separator } from '@/components/ui/separator';
+import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
 
 export const AnnouncementDetail = ({
   announcement,
@@ -22,6 +24,9 @@ export const AnnouncementDetail = ({
 }) => {
   const [summary, setSummary] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const { savedIds, toggleSave } = useSavedAnnouncements();
+  
+  const isSaved = savedIds.includes(announcement.id);
 
   const handleSummarize = async () => {
     setIsLoading(true);
@@ -82,14 +87,22 @@ export const AnnouncementDetail = ({
             </div>
           </>
         )}
-        <DialogFooter className="mt-auto pt-4 border-t">
-          {announcement.attachments && announcement.attachments.length > 0 && (
-             <Button variant="outline">
-               <Download className="mr-2 h-4 w-4" />
-               Download Attachment
-             </Button>
-          )}
-          <Button onClick={() => onOpenChange(false)}>Close</Button>
+        <DialogFooter className="mt-auto pt-4 border-t flex justify-between w-full">
+            <div>
+                 <Button variant="outline" onClick={() => toggleSave(announcement.id)}>
+                    <Bookmark className={`mr-2 h-4 w-4 ${isSaved ? 'fill-primary text-primary' : ''}`} />
+                    {isSaved ? 'Saved' : 'Save'}
+                </Button>
+            </div>
+            <div className="flex gap-2">
+                {announcement.attachments && announcement.attachments.length > 0 && (
+                    <Button variant="outline">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Attachment
+                    </Button>
+                )}
+                <Button onClick={() => onOpenChange(false)}>Close</Button>
+            </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
@@ -5,9 +6,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { Announcement } from '@/lib/types';
 import { formatDistanceToNow } from 'date-fns';
-import { Calendar, Clock, Megaphone, Trophy } from 'lucide-react';
+import { Calendar, Clock, Megaphone, Trophy, Bookmark } from 'lucide-react';
 import { AnnouncementDetail } from './announcement-detail';
 import { Button } from '../ui/button';
+import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
 
 const categoryDetails: { [key: string]: { icon: React.ReactNode; variant: "default" | "secondary" | "destructive" | "outline" } } = {
   Events: { icon: <Calendar className="h-4 w-4 mr-1" />, variant: 'default' },
@@ -19,8 +21,10 @@ const categoryDetails: { [key: string]: { icon: React.ReactNode; variant: "defau
 export const AnnouncementCard = ({ announcement }: { announcement: Announcement }) => {
   const [isRead, setIsRead] = useState(announcement.read);
   const [isDetailOpen, setDetailOpen] = useState(false);
-  const { title, author, category, createdAt, content } = announcement;
+  const { title, author, category, createdAt, content, id } = announcement;
+  const { savedIds, toggleSave } = useSavedAnnouncements();
   
+  const isSaved = savedIds.includes(id);
   const categoryInfo = categoryDetails[category];
 
   const handleOpenDetail = () => {
@@ -28,6 +32,11 @@ export const AnnouncementCard = ({ announcement }: { announcement: Announcement 
     if (!isRead) {
       setIsRead(true);
     }
+  };
+
+  const handleBookmarkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toggleSave(id);
   };
 
   return (
@@ -39,9 +48,11 @@ export const AnnouncementCard = ({ announcement }: { announcement: Announcement 
             <CardHeader>
             <div className="flex justify-between items-start">
                 <Badge variant={categoryInfo.variant}>{categoryInfo.icon}{category}</Badge>
-                {!isRead && (
-                <div className="h-2.5 w-2.5 rounded-full bg-primary" title="Unread"></div>
-                )}
+                <div className='flex items-center gap-2'>
+                    {!isRead && (
+                    <div className="h-2.5 w-2.5 rounded-full bg-primary" title="Unread"></div>
+                    )}
+                </div>
             </div>
             <CardTitle className="text-lg font-headline pt-3">{title}</CardTitle>
             </CardHeader>
@@ -57,7 +68,12 @@ export const AnnouncementCard = ({ announcement }: { announcement: Announcement 
             </Avatar>
             <span>{author.name}</span>
           </div>
-          <span>{formatDistanceToNow(new Date(createdAt), { addSuffix: true })}</span>
+          <div className="flex items-center gap-2">
+            <span>{formatDistanceToNow(new Date(createdAt), { addSuffix: true })}</span>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleBookmarkClick}>
+                <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-primary text-primary' : ''}`} />
+            </Button>
+          </div>
         </CardFooter>
       </Card>
       <AnnouncementDetail

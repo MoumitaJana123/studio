@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, type FC } from 'react';
@@ -18,9 +19,10 @@ import { PlusCircle } from 'lucide-react';
 
 interface AnnouncementListProps {
   initialAnnouncements: Announcement[];
+  isMinimal?: boolean;
 }
 
-export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncements }) => {
+export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncements, isMinimal = false }) => {
   const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -38,17 +40,27 @@ export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncemen
   const filteredAnnouncements = useMemo(() => {
     return announcements
       .filter((ann) => {
-        if (categoryFilter === 'All') return true;
+        if (isMinimal || categoryFilter === 'All') return true;
         return ann.category === categoryFilter;
       })
       .filter((ann) => {
-        if (searchTerm === '') return true;
+        if (isMinimal || searchTerm === '') return true;
         return (
           ann.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
           ann.content.toLowerCase().includes(searchTerm.toLowerCase())
         );
       });
-  }, [announcements, searchTerm, categoryFilter]);
+  }, [announcements, searchTerm, categoryFilter, isMinimal]);
+
+  if (isMinimal) {
+    return (
+       <div className="space-y-8">
+        {filteredAnnouncements.map((ann) => (
+          <AnnouncementCard key={ann.id} announcement={ann} />
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-8">
