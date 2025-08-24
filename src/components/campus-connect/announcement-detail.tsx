@@ -96,9 +96,11 @@ export const AnnouncementDetail = ({
             </div>
             <div className="flex gap-2">
                 {announcement.attachments && announcement.attachments.length > 0 && (
-                    <Button variant="outline">
-                    <Download className="mr-2 h-4 w-4" />
-                    Download Attachment
+                    <Button variant="outline" asChild>
+                      <a href={announcement.attachments[0].url} download={announcement.attachments[0].name}>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Attachment
+                      </a>
                     </Button>
                 )}
                 <Button onClick={() => onOpenChange(false)}>Close</Button>

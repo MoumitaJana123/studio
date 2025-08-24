@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -9,7 +10,7 @@ import {
   SidebarContent,
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
-import { Home, User, Settings, GraduationCap, Building2, LogOut } from 'lucide-react';
+import { Home, Bookmark, Settings, GraduationCap, LogOut } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 const Logo = () => (
@@ -38,15 +39,9 @@ export function SidebarNav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/student-zone" isActive={pathname === '/student-zone'} tooltip="Student Zone">
-              <User />
-              <span className="group-data-[collapsible=icon]:hidden">Student Zone</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin Panel">
-              <Building2 />
-              <span className="group-data-[collapsible=icon]:hidden">Admin Panel</span>
+            <SidebarMenuButton href="/saved" isActive={pathname === '/saved'} tooltip="Saved">
+              <Bookmark />
+              <span className="group-data-[collapsible=icon]:hidden">Saved Announcements</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

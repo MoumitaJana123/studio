@@ -70,7 +70,7 @@ export const AnnouncementCard = ({ announcement }: { announcement: Announcement 
           </div>
           <div className="flex items-center gap-2">
             <span>{formatDistanceToNow(new Date(createdAt), { addSuffix: true })}</span>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleBookmarkClick}>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleBookmarkClick} title={isSaved ? "Remove from saved" : "Save announcement"}>
                 <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-primary text-primary' : ''}`} />
             </Button>
           </div>
