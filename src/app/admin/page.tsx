@@ -1,10 +1,22 @@
+
+'use client';
+
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Building2 } from 'lucide-react';
+import { AnnouncementTable } from '@/components/campus-connect/announcement-table';
+import { announcements as initialAnnouncements } from '@/lib/data';
+import { useState } from 'react';
+import type { Announcement } from '@/lib/types';
 
 export default function AdminPanel() {
+  const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
+
+  const handleDelete = (id: string) => {
+    setAnnouncements(announcements.filter((ann) => ann.id !== id));
+  };
+
   return (
     <SidebarProvider defaultOpen={true}>
       <Sidebar>
@@ -21,14 +33,7 @@ export default function AdminPanel() {
                         <p className="text-muted-foreground">Manage announcements, users, and categories.</p>
                     </div>
                 </div>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Coming Soon!</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p>This section is under construction. The admin panel will allow for comprehensive management of the notice board.</p>
-                    </CardContent>
-                </Card>
+                <AnnouncementTable announcements={announcements} onDelete={handleDelete} />
             </div>
         </main>
       </SidebarInset>
