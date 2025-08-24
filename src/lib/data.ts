@@ -47,4 +47,31 @@ export const announcements: Announcement[] = [
     createdAt: '2024-07-29T16:00:00Z',
     read: true,
   },
+  {
+    id: '6',
+    title: 'Call for Volunteers: Annual Blood Drive',
+    content: 'Be a hero, save a life! The annual campus blood drive is scheduled for September 10th. We are looking for volunteers to help with registrations and assist donors. Your contribution can make a huge difference. Sign up at the student union by September 5th.',
+    author: { name: 'Student Health Services', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'General',
+    createdAt: '2024-08-12T09:00:00Z',
+    read: false,
+  },
+  {
+    id: '7',
+    title: 'Basketball Team Tryouts',
+    content: 'Think you have what it takes to join the university basketball team? Tryouts will be held on August 29th at the main gymnasium from 5 PM to 7 PM. All students are welcome. Come prepared to show your skills!',
+    author: { name: 'Coach Davis', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Sports',
+    createdAt: '2024-08-11T15:00:00Z',
+    read: false,
+  },
+  {
+    id: '8',
+    title: 'Final Reminder: Tuition Fee Payment',
+    content: 'This is a final reminder that the deadline for tuition fee payment for the Fall semester is August 20th. Please complete your payment to avoid any disruption to your registration status. Payments can be made online via the student portal or at the finance office.',
+    author: { name: 'Finance Department', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Deadlines',
+    createdAt: '2024-08-15T11:00:00Z',
+    read: false,
+  }
 ];
