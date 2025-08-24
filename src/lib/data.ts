@@ -1,0 +1,50 @@
+import type { Announcement } from './types';
+
+export const announcements: Announcement[] = [
+  {
+    id: '1',
+    title: 'Annual Tech Fest "Innovate 2024" Announced',
+    content: 'Get ready for the most awaited event of the year! The annual tech fest, "Innovate 2024", is scheduled to take place from October 15th to 17th. This year, we have a plethora of events, including coding competitions, robotics challenges, guest lectures from industry experts, and much more. The theme for this year is "AI for a Sustainable Future". We invite all students to participate and showcase their technical prowess. Registration opens on September 1st. Detailed schedule and registration links will be shared soon. Prepare to innovate, create, and inspire!',
+    author: { name: 'Dr. Evelyn Reed', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Events',
+    createdAt: '2024-08-10T10:00:00Z',
+    read: false,
+    attachments: [{ name: 'Event_Brochure.pdf', url: '#' }],
+  },
+  {
+    id: '2',
+    title: 'Deadline for Course Registration - Fall Semester',
+    content: 'Attention all students! The deadline for course registration for the upcoming Fall 2024 semester is August 25th, 2024. Please ensure you have finalized your course selections and completed the registration process through the student portal before the deadline. Late registrations will be subject to a penalty fee. For any queries regarding course selection or the registration process, please contact the academic advisor\'s office.',
+    author: { name: 'Office of the Registrar', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Deadlines',
+    createdAt: '2024-08-08T14:30:00Z',
+    read: true,
+  },
+  {
+    id: '3',
+    title: 'Library Hours Extended for Mid-term Exams',
+    content: 'To support students during the upcoming mid-term examination period, the central library will be extending its operating hours. From September 5th to September 20th, the library will be open 24/7. Please maintain silence and cooperate with the library staff to ensure a conducive study environment for everyone. Good luck with your exams!',
+    author: { name: 'Library Administration', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'General',
+    createdAt: '2024-08-05T09:00:00Z',
+    read: false,
+  },
+  {
+    id: '4',
+    title: 'Inter-Departmental Sports Tournament',
+    content: 'The annual inter-departmental sports tournament is back! Events include Football, Basketball, Volleyball, and Table Tennis. The tournament will kick off on September 1st. Captains are requested to register their teams by August 28th at the sports complex office. Let\'s celebrate sportsmanship and healthy competition!',
+    author: { name: 'Sports Committee', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Sports',
+    createdAt: '2024-08-02T11:00:00Z',
+    read: true,
+  },
+  {
+    id: '5',
+    title: 'Guest Lecture on Quantum Computing',
+    content: 'The Department of Physics is proud to host a guest lecture on "The Future of Quantum Computing" by renowned physicist Dr. Aris Thorne. The lecture will be held on August 30th at 3:00 PM in the main auditorium. This is a fantastic opportunity for students and faculty to learn about the cutting edge of quantum technology. All are welcome to attend.',
+    author: { name: 'Dept. of Physics', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Events',
+    createdAt: '2024-07-29T16:00:00Z',
+    read: true,
+  },
+];
