@@ -5,7 +5,7 @@ import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
 import { useAnnouncements } from '@/hooks/use-announcements';
-import { Library } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { useParams } from 'next/navigation';
 
 const getAudienceFromSlug = (slug: string | string[]): string => {
@@ -68,7 +68,7 @@ export default function DegreePage() {
         <main className="p-4 sm:p-6 lg:p-8">
             <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
-                    <Library className="h-8 w-8 text-primary"/>
+                    <GraduationCap className="h-8 w-8 text-primary"/>
                     <div>
                         <h2 className="text-3xl font-headline font-bold tracking-tight">{pageTitle}</h2>
                         <p className="text-muted-foreground">Notices and updates relevant to your degree.</p>

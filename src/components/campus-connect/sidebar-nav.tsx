@@ -51,7 +51,7 @@ export function SidebarNav() {
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton tooltip="Degrees" className="w-full justify-between" isActive={pathname.startsWith('/degree')}>
                   <div className="flex items-center gap-2">
-                    <Library />
+                    <GraduationCap />
                     <span className="group-data-[collapsible=icon]:hidden">Degrees</span>
                   </div>
                   <ChevronsUpDown className="h-4 w-4 group-data-[collapsible=icon]:hidden" />
@@ -106,6 +106,12 @@ export function SidebarNav() {
       <SidebarFooter className="p-2">
         <Separator className="my-2 group-data-[collapsible=icon]:hidden"/>
         <SidebarMenu>
+           <SidebarMenuItem>
+            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin">
+              <Shield />
+              <span className="group-data-[collapsible=icon]:hidden">Admin</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton href="#" tooltip="Settings">
               <Settings />
