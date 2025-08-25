@@ -31,6 +31,7 @@ export function SidebarNav() {
   const pathname = usePathname();
   const [isDegreesOpen, setDegreesOpen] = useState(false);
   const [isEngineeringOpen, setEngineeringOpen] = useState(false);
+  const [isUgOpen, setUgOpen] = useState(false);
 
 
   return (
@@ -60,7 +61,39 @@ export function SidebarNav() {
               <CollapsibleContent>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="/degree/ug" isActive={pathname === '/degree/ug'}>UG</SidebarMenuSubButton>
+                     <Collapsible open={isUgOpen} onOpenChange={setUgOpen}>
+                       <CollapsibleTrigger asChild>
+                         <SidebarMenuSubButton className="w-full justify-between" isActive={pathname.startsWith('/degree/ug')}>
+                            <span>UG</span>
+                            <ChevronsUpDown className="h-4 w-4"/>
+                         </SidebarMenuSubButton>
+                       </CollapsibleTrigger>
+                       <CollapsibleContent>
+                            <SidebarMenuSub>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug" isActive={pathname === '/degree/ug'}>All UG</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bsc-cs" isActive={pathname === '/degree/ug/bsc-cs'}>B.Sc. CS</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bca" isActive={pathname === '/degree/ug/bca'}>BCA</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                 <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bsc-physics" isActive={pathname === '/degree/ug/bsc-physics'}>B.Sc. Physics</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                 <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bsc-math" isActive={pathname === '/degree/ug/bsc-math'}>B.Sc. Math</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                 <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bsc-zoology" isActive={pathname === '/degree/ug/bsc-zoology'}>B.Sc. Zoology</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                 <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/ug/bsc-botany" isActive={pathname === '/degree/ug/bsc-botany'}>B.Sc. Botany</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                            </SidebarMenuSub>
+                       </CollapsibleContent>
+                    </Collapsible>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton href="/degree/pg" isActive={pathname === '/degree/pg'}>PG</SidebarMenuSubButton>

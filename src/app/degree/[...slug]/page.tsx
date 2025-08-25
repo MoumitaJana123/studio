@@ -22,6 +22,12 @@ const getAudienceFromSlug = (slug: string | string[]): string => {
         }
         return 'engineering';
     }
+     if (slugArray.length > 0 && slugArray[0] === 'ug') {
+        if (slugArray.length === 2) {
+            return `ug-${slugArray[1]}`; // e.g., 'ug-bsc-cs'
+        }
+        return 'ug';
+    }
     return 'all';
 };
 
@@ -39,6 +45,17 @@ const getTitleFromSlug = (slug: string | string[]): string => {
         }
         return 'Engineering Announcements';
     }
+    if (slugArray.length > 0 && slugArray[0] === 'ug') {
+        if (slugArray.length === 2) {
+            if (slugArray[1] === 'bsc-cs') return 'B.Sc. in Computer Science';
+            if (slugArray[1] === 'bca') return 'BCA';
+            if (slugArray[1] === 'bsc-physics') return 'B.Sc. in Physics';
+            if (slugArray[1] === 'bsc-math') return 'B.Sc. in Math';
+            if (slugArray[1] === 'bsc-zoology') return 'B.Sc. in Zoology';
+            if (slugArray[1] === 'bsc-botany') return 'B.Sc. in Botany';
+        }
+        return 'Undergraduate Announcements';
+    }
     return 'All Announcements';
 }
 
@@ -51,12 +68,13 @@ export default function DegreePage() {
   const pageTitle = getTitleFromSlug(slug || []);
 
   const filteredAnnouncements = announcements.filter(ann => {
-    // Show announcements for specific branch + general engineering announcements
     if (audience.startsWith('engineering-')) {
         return ann.targetAudience === audience || ann.targetAudience === 'engineering' || ann.targetAudience === 'all';
     }
-    // Show UG/PG announcements
-    if (audience === 'ug' || audience === 'pg') {
+    if (audience.startsWith('ug-')) {
+        return ann.targetAudience === audience || ann.targetAudience === 'ug' || ann.targetAudience === 'all';
+    }
+    if (audience === 'ug' || audience === 'pg' || audience === 'engineering') {
         return ann.targetAudience === audience || ann.targetAudience === 'all';
     }
     return ann.targetAudience === audience;
