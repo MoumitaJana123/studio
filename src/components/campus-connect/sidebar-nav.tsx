@@ -13,7 +13,7 @@ import {
   SidebarMenuSubItem
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
-import { Home, Settings, GraduationCap, LogOut, Library, ChevronsUpDown, Bookmark } from 'lucide-react';
+import { Home, Settings, GraduationCap, LogOut, Library, ChevronsUpDown, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
@@ -94,6 +94,12 @@ export function SidebarNav() {
                 </SidebarMenuSub>
               </CollapsibleContent>
             </Collapsible>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin">
+              <Shield />
+              <span className="group-data-[collapsible=icon]:hidden">Admin</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>

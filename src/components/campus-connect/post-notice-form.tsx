@@ -10,7 +10,6 @@ import * as z from 'zod';
 import type { Announcement } from '@/lib/types';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '../ui/card';
 import { useAnnouncements } from '@/hooks/use-announcements';
 
@@ -23,15 +22,8 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-interface PostNoticeFormProps {
-    targetAudience?: string;
-    onFormSubmit?: () => void;
-    showCancelButton?: boolean;
-}
-
-export const PostNoticeForm = ({ targetAudience, onFormSubmit, showCancelButton = true }: PostNoticeFormProps) => {
+export const PostNoticeForm = () => {
   const { toast } = useToast();
-  const router = useRouter();
   const { addAnnouncement } = useAnnouncements();
 
   const form = useForm<FormValues>({
@@ -40,7 +32,7 @@ export const PostNoticeForm = ({ targetAudience, onFormSubmit, showCancelButton 
       title: '',
       content: '',
       category: 'General',
-      targetAudience: targetAudience || '',
+      targetAudience: 'all',
     },
   });
 
@@ -53,19 +45,13 @@ export const PostNoticeForm = ({ targetAudience, onFormSubmit, showCancelButton 
     });
 
     form.reset();
-
-    if (onFormSubmit) {
-      onFormSubmit();
-    } else {
-      router.push('/');
-    }
   };
 
   const onSubmit = (values: FormValues) => {
     onPost({
       ...values,
       author: {
-        name: 'Campus User',
+        name: 'Admin',
         avatarUrl: 'https://placehold.co/40x40.png',
       },
       read: false,
@@ -127,8 +113,33 @@ export const PostNoticeForm = ({ targetAudience, onFormSubmit, showCancelButton 
                     </FormItem>
                 )}
                 />
+                 <FormField
+                control={form.control}
+                name="targetAudience"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>Target Audience</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Select an audience" />
+                        </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="ug">Undergraduate</SelectItem>
+                            <SelectItem value="pg">Postgraduate</SelectItem>
+                            <SelectItem value="engineering">All Engineering</SelectItem>
+                            <SelectItem value="engineering-cs">Computer Science</SelectItem>
+                            <SelectItem value="engineering-mechanical">Mechanical</SelectItem>
+                            <SelectItem value="engineering-electronics">Electronics</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
                 <div className="flex justify-end gap-2">
-                    {showCancelButton && <Button type="button" variant="outline" onClick={() => onFormSubmit ? onFormSubmit() : router.back()}>Cancel</Button>}
                     <Button type="submit">Post Announcement</Button>
                 </div>
             </form>

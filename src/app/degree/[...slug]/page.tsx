@@ -1,16 +1,12 @@
 
 'use client';
-import { useState } from 'react';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
-import { PostNoticeForm } from '@/components/campus-connect/post-notice-form';
 import { useAnnouncements } from '@/hooks/use-announcements';
-import { Library, PlusSquare } from 'lucide-react';
+import { Library } from 'lucide-react';
 import { useParams } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 const getAudienceFromSlug = (slug: string | string[]): string => {
     const slugArray = Array.isArray(slug) ? slug : [slug];
@@ -50,7 +46,6 @@ export default function DegreePage() {
   const params = useParams();
   const { slug } = params;
   const { announcements } = useAnnouncements();
-  const [isPostDialogOpen, setPostDialogOpen] = useState(false);
   const audience = getAudienceFromSlug(slug || []);
   const pageTitle = getTitleFromSlug(slug || []);
 
@@ -79,10 +74,6 @@ export default function DegreePage() {
                         <p className="text-muted-foreground">Notices and updates relevant to your degree.</p>
                     </div>
                 </div>
-                <Button onClick={() => setPostDialogOpen(true)}>
-                    <PlusSquare className="mr-2 h-4 w-4" />
-                    Post Notice
-                </Button>
             </div>
             {filteredAnnouncements.length > 0 ? (
                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -98,21 +89,6 @@ export default function DegreePage() {
             )}
         </main>
       </SidebarInset>
-      <Dialog open={isPostDialogOpen} onOpenChange={setPostDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Post a New Notice for {pageTitle}</DialogTitle>
-            <DialogDescription>
-              This notice will be visible to students in this degree/department.
-            </DialogDescription>
-          </DialogHeader>
-          <PostNoticeForm
-            targetAudience={audience}
-            onFormSubmit={() => setPostDialogOpen(false)}
-            showCancelButton={false}
-          />
-        </DialogContent>
-      </Dialog>
     </SidebarProvider>
   );
 }
