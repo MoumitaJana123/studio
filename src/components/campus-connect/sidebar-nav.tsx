@@ -13,7 +13,7 @@ import {
   SidebarMenuSubItem
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
-import { Home, Settings, GraduationCap, LogOut, Library, ChevronsUpDown, Shield } from 'lucide-react';
+import { Home, Settings, GraduationCap, LogOut, ChevronsUpDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
@@ -95,23 +95,11 @@ export function SidebarNav() {
               </CollapsibleContent>
             </Collapsible>
           </SidebarMenuItem>
-           <SidebarMenuItem>
-            <SidebarMenuButton href="/library" isActive={pathname === '/library'} tooltip="My Library">
-              <Library />
-              <span className="group-data-[collapsible=icon]:hidden">My Library</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-2">
         <Separator className="my-2 group-data-[collapsible=icon]:hidden"/>
         <SidebarMenu>
-           <SidebarMenuItem>
-            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin">
-              <Shield />
-              <span className="group-data-[collapsible=icon]:hidden">Admin</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton href="#" tooltip="Settings">
               <Settings />
