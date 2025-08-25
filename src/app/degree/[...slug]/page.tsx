@@ -96,6 +96,7 @@ export default function DegreePage() {
                         <PostNoticeForm 
                             defaultAudience={audience}
                             onPost={() => setPostNoticeOpen(false)} 
+                            inCard={false}
                         />
                     </DialogContent>
                 </Dialog>
