@@ -60,7 +60,7 @@ export function SidebarNav() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Collapsible open={isDegreesOpen} onOpenChange={setDegreesOpen}>
-              <CollapsibleTrigger className="w-full">
+              <CollapsibleTrigger asChild>
                 <SidebarMenuButton tooltip="Degrees" className="w-full justify-between" isActive={pathname.startsWith('/degree')}>
                   <div className="flex items-center gap-2">
                     <Library />
@@ -79,7 +79,7 @@ export function SidebarNav() {
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <Collapsible open={isEngineeringOpen} onOpenChange={setEngineeringOpen}>
-                       <CollapsibleTrigger className="w-full">
+                       <CollapsibleTrigger asChild>
                          <SidebarMenuSubButton className="w-full justify-between" isActive={pathname.startsWith('/degree/engineering')}>
                             <span>Engineering</span>
                             <ChevronsUpDown className="h-4 w-4"/>
