@@ -13,9 +13,6 @@ import {
 import { Search } from 'lucide-react';
 import type { Announcement } from '@/lib/types';
 import { AnnouncementCard } from './announcement-card';
-import { PostNoticeDialog } from './post-notice-dialog';
-import { Button } from '../ui/button';
-import { PlusCircle } from 'lucide-react';
 
 interface AnnouncementListProps {
   initialAnnouncements: Announcement[];
@@ -25,16 +22,6 @@ export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncemen
   const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [isPostNoticeOpen, setPostNoticeOpen] = useState(false);
-
-  const handlePostNotice = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'>) => {
-    const announcement: Announcement = {
-      ...newAnnouncement,
-      id: (announcements.length + 1).toString(),
-      createdAt: new Date().toISOString(),
-    };
-    setAnnouncements([announcement, ...announcements]);
-  };
 
   const filteredAnnouncements = useMemo(() => {
     return announcements
@@ -58,10 +45,6 @@ export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncemen
           <h2 className="text-3xl font-headline font-bold tracking-tight">Announcements</h2>
           <p className="text-muted-foreground">Stay updated with the latest news and events on campus.</p>
         </div>
-         <Button onClick={() => setPostNoticeOpen(true)}>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Post Notice
-        </Button>
       </div>
       
       <div className="flex flex-col md:flex-row gap-4">
@@ -101,11 +84,6 @@ export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncemen
           <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
         </div>
       )}
-      <PostNoticeDialog
-        isOpen={isPostNoticeOpen}
-        onOpenChange={setPostNoticeOpen}
-        onPost={handlePostNotice}
-      />
     </div>
   );
 };
