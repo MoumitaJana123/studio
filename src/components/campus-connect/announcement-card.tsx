@@ -61,7 +61,7 @@ export const AnnouncementCard = ({ announcement }: { announcement: Announcement 
             <p className="text-sm text-muted-foreground line-clamp-3">{content}</p>
             </CardContent>
         </div>
-        <CardFooter className="flex justify-between items-center text-xs text-muted-foreground pt-0">
+        <CardFooter className="flex justify-between items-center text-xs text-muted-foreground bg-card pt-4">
           <div className="flex items-center gap-2">
             <Avatar className="h-6 w-6">
               <AvatarImage src={author.avatarUrl} alt={author.name} data-ai-hint="person" />

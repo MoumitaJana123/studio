@@ -2,10 +2,10 @@
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
-import { AnnouncementList } from '@/components/campus-connect/announcement-list';
 import { announcements } from '@/lib/data';
 import type { Announcement } from '@/lib/types';
 import { Library } from 'lucide-react';
+import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
 
 const getAudienceFromSlug = (slug: string[]): string => {
     if (slug.length === 1) {
@@ -66,7 +66,7 @@ export default function DegreePage({ params }: { params: { slug: string[] } }) {
                 </div>
             </div>
             {filteredAnnouncements.length > 0 ? (
-                 <div className="space-y-8">
+                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {filteredAnnouncements.map((ann) => (
                     <AnnouncementCard key={ann.id} announcement={ann} />
                     ))}

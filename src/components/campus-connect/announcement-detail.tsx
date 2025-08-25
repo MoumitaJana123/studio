@@ -51,8 +51,7 @@ export const AnnouncementDetail = ({
             <span>{announcement.category}</span>
           </div>
           <DialogTitle className="text-2xl font-headline mt-2">{announcement.title}</DialogTitle>
-          <DialogDescription asChild>
-            <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Avatar className="h-6 w-6">
                   <AvatarImage src={announcement.author.avatarUrl} alt={announcement.author.name} data-ai-hint="person" />
@@ -62,8 +61,7 @@ export const AnnouncementDetail = ({
               </div>
               <span>&bull;</span>
               <span>{format(new Date(announcement.createdAt), 'MMMM d, yyyy')}</span>
-            </div>
-          </DialogDescription>
+          </div>
         </DialogHeader>
         <div className="py-4 text-sm leading-relaxed overflow-y-auto flex-grow">
           <p className="whitespace-pre-wrap">{announcement.content}</p>
