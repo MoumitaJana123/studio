@@ -8,13 +8,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Bookmark } from 'lucide-react';
 import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
-import { announcements as allAnnouncements } from '@/lib/data';
+import { useAnnouncements } from '@/hooks/use-announcements';
 
 
 export default function SavedAnnouncementsPage() {
   const { savedIds } = useSavedAnnouncements();
+  const { announcements } = useAnnouncements();
   
-  const savedAnnouncements = allAnnouncements.filter(ann => savedIds.includes(ann.id));
+  const savedAnnouncements = announcements.filter(ann => savedIds.includes(ann.id));
 
   return (
     <SidebarProvider defaultOpen={true}>

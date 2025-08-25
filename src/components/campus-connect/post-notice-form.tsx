@@ -12,6 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '../ui/card';
+import { useAnnouncements } from '@/hooks/use-announcements';
 
 const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
@@ -24,6 +25,7 @@ type FormValues = z.infer<typeof formSchema>;
 export const PostNoticeForm = () => {
   const { toast } = useToast();
   const router = useRouter();
+  const { addAnnouncement } = useAnnouncements();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -35,9 +37,7 @@ export const PostNoticeForm = () => {
   });
 
   const onPost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'>) => {
-    // In a real app, you'd send this to a server.
-    // For now, we just show a success message.
-    console.log('New Announcement:', newAnnouncement);
+    addAnnouncement(newAnnouncement);
     
     toast({
       title: "Announcement Posted!",

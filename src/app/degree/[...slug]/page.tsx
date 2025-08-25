@@ -1,11 +1,12 @@
 
+'use client';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
-import { announcements } from '@/lib/data';
-import type { Announcement } from '@/lib/types';
-import { Library } from 'lucide-react';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
+import { useAnnouncements } from '@/hooks/use-announcements';
+import { Library } from 'lucide-react';
+
 
 const getAudienceFromSlug = (slug: string[]): string => {
     if (slug.length === 1) {
@@ -40,6 +41,7 @@ const getTitleFromSlug = (slug: string[]): string => {
 
 
 export default function DegreePage({ params }: { params: { slug: string[] } }) {
+  const { announcements } = useAnnouncements();
   const audience = getAudienceFromSlug(params.slug || []);
   const pageTitle = getTitleFromSlug(params.slug || []);
 

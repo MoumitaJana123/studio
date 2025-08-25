@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, type FC } from 'react';
+import { useState, useMemo, type FC, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -13,15 +13,20 @@ import {
 import { Search } from 'lucide-react';
 import type { Announcement } from '@/lib/types';
 import { AnnouncementCard } from './announcement-card';
+import { useAnnouncements } from '@/hooks/use-announcements';
 
-interface AnnouncementListProps {
-  initialAnnouncements: Announcement[];
-}
 
-export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncements }) => {
-  const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
+export const AnnouncementList: FC<{ initialAnnouncements: Announcement[] }> = ({ initialAnnouncements }) => {
+  const { announcements, setAnnouncements } = useAnnouncements();
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
+  
+  useEffect(() => {
+    // Initialize the store with server-side data only on first load if it's empty
+    if (useAnnouncements.getState().announcements.length === 0) {
+      setAnnouncements(initialAnnouncements);
+    }
+  }, [initialAnnouncements, setAnnouncements]);
 
   const filteredAnnouncements = useMemo(() => {
     return announcements
