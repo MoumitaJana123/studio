@@ -17,6 +17,7 @@ import { Home, Settings, GraduationCap, LogOut, ChevronsUpDown, Bookmark, Shield
 import { usePathname } from 'next/navigation';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
+import Link from 'next/link';
 
 const Logo = () => (
     <div className="flex items-center gap-2 px-2">
@@ -43,10 +44,14 @@ export function SidebarNav() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/" isActive={pathname === '/'} tooltip="Home">
-              <Home />
-              <span className="group-data-[collapsible=icon]:hidden">Home</span>
-            </SidebarMenuButton>
+            <Link href="/" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/'} tooltip="Home">
+                  <div className="flex items-center gap-2">
+                    <Home />
+                    <span className="group-data-[collapsible=icon]:hidden">Home</span>
+                  </div>
+                </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Collapsible open={isDegreesOpen} onOpenChange={setDegreesOpen}>
@@ -162,10 +167,14 @@ export function SidebarNav() {
             </Collapsible>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <SidebarMenuButton href="/library" isActive={pathname === '/library'} tooltip="My Library">
-              <Bookmark />
-              <span className="group-data-[collapsible=icon]:hidden">My Library</span>
-            </SidebarMenuButton>
+            <Link href="/library" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/library'} tooltip="My Library">
+                  <div className="flex items-center gap-2">
+                    <Bookmark />
+                    <span className="group-data-[collapsible=icon]:hidden">My Library</span>
+                  </div>
+                </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
@@ -173,10 +182,14 @@ export function SidebarNav() {
         <Separator className="my-2 group-data-[collapsible=icon]:hidden"/>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin">
-              <Shield />
-               <span className="group-data-[collapsible=icon]:hidden">Admin</span>
-            </SidebarMenuButton>
+            <Link href="/admin" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/admin'} tooltip="Admin">
+                  <div className="flex items-center gap-2">
+                    <Shield />
+                    <span className="group-data-[collapsible=icon]:hidden">Admin</span>
+                  </div>
+                </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton href="#" tooltip="Settings">
