@@ -6,11 +6,8 @@ import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
 import { useAnnouncements } from '@/hooks/use-announcements';
-import { GraduationCap, PlusCircle } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { useParams } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { PostNoticeForm } from '@/components/campus-connect/post-notice-form';
 
 const getAudienceFromSlug = (slug: string | string[]): string => {
     const slugArray = Array.isArray(slug) ? slug : [slug];
@@ -52,7 +49,6 @@ export default function DegreePage() {
   const { announcements } = useAnnouncements();
   const audience = getAudienceFromSlug(slug || []);
   const pageTitle = getTitleFromSlug(slug || []);
-  const [isPostNoticeOpen, setPostNoticeOpen] = useState(false);
 
   const filteredAnnouncements = announcements.filter(ann => {
     // Show announcements for specific branch + general engineering announcements
@@ -82,26 +78,6 @@ export default function DegreePage() {
                         <p className="text-muted-foreground">Notices and updates relevant to your degree.</p>
                     </div>
                 </div>
-                 <Dialog open={isPostNoticeOpen} onOpenChange={setPostNoticeOpen}>
-                    <DialogTrigger asChild>
-                        <Button>
-                            <PlusCircle className="mr-2"/>
-                            Post Notice
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-h-[90svh] flex flex-col">
-                        <DialogHeader>
-                            <DialogTitle>Post a New Notice</DialogTitle>
-                        </DialogHeader>
-                        <div className="overflow-hidden flex-grow">
-                          <PostNoticeForm 
-                              defaultStudentTarget={audience}
-                              onPost={() => setPostNoticeOpen(false)} 
-                              inCard={false}
-                          />
-                        </div>
-                    </DialogContent>
-                </Dialog>
             </div>
             {filteredAnnouncements.length > 0 ? (
                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
