@@ -10,6 +10,7 @@ import { Download, Sparkles, Loader2, Bookmark } from 'lucide-react';
 import { summarizeAnnouncement } from '@/app/actions';
 import { Separator } from '@/components/ui/separator';
 import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
+import { useDownloadedAnnouncements } from '@/hooks/use-downloaded-announcements';
 
 export const AnnouncementDetail = ({
   announcement,
@@ -25,6 +26,7 @@ export const AnnouncementDetail = ({
   const [summary, setSummary] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { savedIds, toggleSave } = useSavedAnnouncements();
+  const { addDownloadedId } = useDownloadedAnnouncements();
   
   const isSaved = savedIds.includes(announcement.id);
 
@@ -43,6 +45,7 @@ export const AnnouncementDetail = ({
   };
 
   const handleDownloadNotice = () => {
+    addDownloadedId(announcement.id);
     const blob = new Blob([`Title: ${announcement.title}\n\n${announcement.content}`], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -53,6 +56,10 @@ export const AnnouncementDetail = ({
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
+
+  const handleDownloadAttachment = () => {
+    addDownloadedId(announcement.id);
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -109,7 +116,7 @@ export const AnnouncementDetail = ({
             <div className="flex gap-2">
                 {announcement.attachments && announcement.attachments.length > 0 ? (
                     <Button variant="outline" asChild>
-                      <a href={announcement.attachments[0].url} download={announcement.attachments[0].name}>
+                      <a href={announcement.attachments[0].url} download={announcement.attachments[0].name} onClick={handleDownloadAttachment}>
                         <Download className="mr-2 h-4 w-4" />
                         Download Attachment
                       </a>
