@@ -89,15 +89,17 @@ export default function DegreePage() {
                             Post Notice
                         </Button>
                     </DialogTrigger>
-                    <DialogContent>
+                    <DialogContent className="max-h-[90svh] flex flex-col">
                         <DialogHeader>
                             <DialogTitle>Post a New Notice</DialogTitle>
                         </DialogHeader>
-                        <PostNoticeForm 
-                            defaultAudience={audience}
-                            onPost={() => setPostNoticeOpen(false)} 
-                            inCard={false}
-                        />
+                        <div className="overflow-hidden flex-grow">
+                          <PostNoticeForm 
+                              defaultStudentTarget={audience}
+                              onPost={() => setPostNoticeOpen(false)} 
+                              inCard={false}
+                          />
+                        </div>
                     </DialogContent>
                 </Dialog>
             </div>

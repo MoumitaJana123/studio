@@ -13,23 +13,24 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '../ui/card';
 import { useAnnouncements } from '@/hooks/use-announcements';
 import { useEffect } from 'react';
+import { ScrollArea } from '../ui/scroll-area';
 
 const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
   content: z.string().min(50, 'Content must be at least 50 characters long.'),
   category: z.enum(['Events', 'Deadlines', 'General', 'Sports', 'Examination']),
-  targetAudience: z.string().optional(),
+  targetStudent: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
 interface PostNoticeFormProps {
-    defaultAudience?: string;
+    defaultStudentTarget?: string;
     onPost?: () => void;
     inCard?: boolean;
 }
 
-export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
+export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
   const { toast } = useToast();
   const { addAnnouncement } = useAnnouncements();
 
@@ -39,17 +40,18 @@ export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true 
       title: '',
       content: '',
       category: 'General',
-      targetAudience: defaultAudience,
+      targetStudent: defaultStudentTarget,
     },
   });
 
   useEffect(() => {
-    form.setValue('targetAudience', defaultAudience);
-  }, [defaultAudience, form]);
+    form.setValue('targetStudent', defaultStudentTarget);
+  }, [defaultStudentTarget, form]);
 
 
-  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'>) => {
-    addAnnouncement(newAnnouncement);
+  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string }) => {
+    const { targetStudent, ...rest } = newAnnouncement;
+    addAnnouncement({ ...rest, targetAudience: targetStudent });
     
     toast({
       title: "Announcement Posted!",
@@ -60,7 +62,7 @@ export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true 
         title: '',
         content: '',
         category: 'General',
-        targetAudience: defaultAudience
+        targetStudent: defaultStudentTarget
     });
     onPost?.();
   };
@@ -131,14 +133,14 @@ export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true 
             />
                 <FormField
             control={form.control}
-            name="targetAudience"
+            name="targetStudent"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Target Audience</FormLabel>
+                <FormLabel>Target Student</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
-                        <SelectValue placeholder="Select an audience" />
+                        <SelectValue placeholder="Select a student group" />
                     </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -172,5 +174,5 @@ export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true 
     )
   }
 
-  return FormContent;
+  return <ScrollArea className="h-full pr-4">{FormContent}</ScrollArea>;
 };
