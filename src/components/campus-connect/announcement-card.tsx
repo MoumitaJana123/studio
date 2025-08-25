@@ -10,6 +10,7 @@ import { Calendar, Clock, Megaphone, Trophy, Bookmark, FileText } from 'lucide-r
 import { AnnouncementDetail } from './announcement-detail';
 import { Button } from '../ui/button';
 import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
+import { useReadAnnouncements } from '@/hooks/use-read-announcements';
 
 const categoryDetails: { [key: string]: { icon: React.ReactNode; variant: "default" | "secondary" | "destructive" | "outline" } } = {
   Events: { icon: <Calendar className="h-4 w-4 mr-1" />, variant: 'default' },
@@ -20,18 +21,19 @@ const categoryDetails: { [key: string]: { icon: React.ReactNode; variant: "defau
 };
 
 export const AnnouncementCard = ({ announcement }: { announcement: Announcement }) => {
-  const [isRead, setIsRead] = useState(announcement.read);
+  const { readIds, addReadId } = useReadAnnouncements();
   const [isDetailOpen, setDetailOpen] = useState(false);
   const { title, author, category, createdAt, content, id } = announcement;
   const { savedIds, toggleSave } = useSavedAnnouncements();
   
+  const isRead = readIds.includes(id);
   const isSaved = savedIds.includes(id);
   const categoryInfo = categoryDetails[category];
 
   const handleOpenDetail = () => {
     setDetailOpen(true);
     if (!isRead) {
-      setIsRead(true);
+      addReadId(id);
     }
   };
 

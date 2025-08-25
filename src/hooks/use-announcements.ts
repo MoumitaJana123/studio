@@ -1,3 +1,4 @@
+
 'use client';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
@@ -6,7 +7,7 @@ import { announcements as initialAnnouncements } from '@/lib/data';
 
 interface AnnouncementState {
   announcements: Announcement[];
-  addAnnouncement: (announcement: Omit<Announcement, 'id' | 'createdAt'>) => void;
+  addAnnouncement: (announcement: Omit<Announcement, 'id' | 'createdAt' | 'read'>) => void;
   setAnnouncements: (announcements: Announcement[]) => void;
 }
 
