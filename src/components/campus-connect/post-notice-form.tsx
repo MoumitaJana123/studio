@@ -366,13 +366,5 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
     </Form>
   );
 
-  if (inCard) {
-    return (
-        <div className="p-6">
-            {FormContent}
-        </div>
-    )
-  }
-
-  return <ScrollArea className="h-full pr-4">{FormContent}</ScrollArea>;
+  return <ScrollArea className="h-full pr-6">{FormContent}</ScrollArea>;
 };

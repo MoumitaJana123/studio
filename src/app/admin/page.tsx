@@ -8,6 +8,7 @@ import { useAnnouncements } from '@/hooks/use-announcements';
 import { Shield } from 'lucide-react';
 import { PostNoticeForm } from '@/components/campus-connect/post-notice-form';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function AdminPage() {
   const { announcements, deleteAnnouncement } = useAnnouncements();
@@ -31,11 +32,11 @@ export default function AdminPage() {
 
                 <div className="grid gap-8 lg:grid-cols-2">
                     <div className="space-y-8">
-                        <Card>
+                        <Card className="max-h-[calc(100vh-12rem)] flex flex-col">
                             <CardHeader>
                                 <CardTitle>Post a New Notice</CardTitle>
                             </CardHeader>
-                            <CardContent>
+                            <CardContent className="flex-grow overflow-hidden">
                                 <PostNoticeForm />
                             </CardContent>
                         </Card>
