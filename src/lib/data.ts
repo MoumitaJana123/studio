@@ -119,13 +119,13 @@ export const announcements: Announcement[] = [
   },
   {
     id: '13',
-    title: 'Electronics Dept: Intro to IoT',
-    content: 'The Electronics department will be conducting an introductory session on the Internet of Things (IoT) for all interested engineering students. The session is scheduled for September 12th in the seminar hall.',
-    author: { name: 'Electronics Dept.', avatarUrl: 'https://placehold.co/40x40.png' },
+    title: 'Electrical Dept: Intro to IoT',
+    content: 'The Electrical department will be conducting an introductory session on the Internet of Things (IoT) for all interested engineering students. The session is scheduled for September 12th in the seminar hall.',
+    author: { name: 'Electrical Dept.', avatarUrl: 'https://placehold.co/40x40.png' },
     category: 'Events',
     createdAt: '2024-08-26T10:00:00Z',
     read: false,
-    targetAudience: 'engineering-electronics',
+    targetAudience: 'engineering-electrical',
   },
   {
     id: '14',

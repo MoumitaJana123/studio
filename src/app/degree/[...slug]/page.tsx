@@ -35,7 +35,7 @@ const getTitleFromSlug = (slug: string | string[]): string => {
         if (slugArray.length === 2) {
             if (slugArray[1] === 'cs') return 'Computer Science Engineering';
             if (slugArray[1] === 'mechanical') return 'Mechanical Engineering';
-            if (slugArray[1] === 'electronics') return 'Electronics Engineering';
+            if (slugArray[1] === 'electrical') return 'Electrical Engineering';
         }
         return 'Engineering Announcements';
     }

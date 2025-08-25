@@ -10,7 +10,6 @@ import * as z from 'zod';
 import type { Announcement } from '@/lib/types';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { Card, CardContent } from '../ui/card';
 import { useAnnouncements } from '@/hooks/use-announcements';
 import { useEffect } from 'react';
 import { ScrollArea } from '../ui/scroll-area';
@@ -148,9 +147,9 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                         <SelectItem value="ug">Undergraduate</SelectItem>
                         <SelectItem value="pg">Postgraduate</SelectItem>
                         <SelectItem value="engineering">All Engineering</SelectItem>
-                        <SelectItem value="engineering-cs">Computer Science</SelectItem>
-                        <SelectItem value="engineering-mechanical">Mechanical</SelectItem>
-                        <SelectItem value="engineering-electronics">Electronics</SelectItem>
+                        <SelectItem value="engineering-cs">Computer Science Engineering</SelectItem>
+                        <SelectItem value="engineering-mechanical">Mechanical Engineering</SelectItem>
+                        <SelectItem value="engineering-electrical">Electrical Engineering</SelectItem>
                     </SelectContent>
                 </Select>
                 <FormMessage />
@@ -166,11 +165,9 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
 
   if (inCard) {
     return (
-        <Card>
-            <CardContent className="p-6">
-                {FormContent}
-            </CardContent>
-        </Card>
+        <div className="p-6">
+            {FormContent}
+        </div>
     )
   }
 

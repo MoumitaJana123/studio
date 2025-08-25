@@ -41,7 +41,7 @@ export function SidebarNav() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/" isActive={pathname === '/' || pathname === '/all-announcements'} tooltip="Home">
+            <SidebarMenuButton href="/" isActive={pathname === '/'} tooltip="Home">
               <Home />
               <span className="group-data-[collapsible=icon]:hidden">Home</span>
             </SidebarMenuButton>
@@ -85,7 +85,7 @@ export function SidebarNav() {
                                     <SidebarMenuSubButton href="/degree/engineering/mechanical" isActive={pathname === '/degree/engineering/mechanical'}>Mechanical</SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                  <SidebarMenuSubItem>
-                                    <SidebarMenuSubButton href="/degree/engineering/electronics" isActive={pathname === '/degree/engineering/electronics'}>Electronics</SidebarMenuSubButton>
+                                    <SidebarMenuSubButton href="/degree/engineering/electrical" isActive={pathname === '/degree/engineering/electrical'}>Electrical</SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                             </SidebarMenuSub>
                        </CollapsibleContent>
