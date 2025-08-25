@@ -55,11 +55,6 @@ export default function DegreePage() {
   const pageTitle = getTitleFromSlug(slug || []);
 
   const filteredAnnouncements = announcements.filter(ann => {
-    // General announcements (no target audience) should not show on specific degree pages unless it's the 'all' page.
-    if (audience === 'all') {
-        return !ann.targetAudience || ann.targetAudience === 'all';
-    }
-    
     // Show announcements for specific branch + general engineering announcements
     if (audience.startsWith('engineering-')) {
         return ann.targetAudience === audience || ann.targetAudience === 'engineering'
