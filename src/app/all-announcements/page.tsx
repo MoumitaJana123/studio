@@ -1,5 +1,4 @@
 
-
 'use client';
 import { useState } from 'react';
 import { AnnouncementList } from '@/components/campus-connect/announcement-list';

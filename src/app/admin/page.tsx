@@ -37,7 +37,9 @@ export default function AdminPage() {
                                 <CardTitle>Post a New Notice</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow overflow-hidden">
-                                <PostNoticeForm />
+                                <ScrollArea className="h-full pr-6">
+                                    <PostNoticeForm />
+                                </ScrollArea>
                             </CardContent>
                         </Card>
                     </div>

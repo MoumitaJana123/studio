@@ -11,6 +11,7 @@ import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { PostNoticeForm } from '@/components/campus-connect/post-notice-form';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const getAudienceFromSlug = (slug: string | string[]): string => {
     const slugArray = Array.isArray(slug) ? slug : [slug];
@@ -128,11 +129,12 @@ export default function DegreePage() {
                             <DialogTitle>Post a New Notice</DialogTitle>
                         </DialogHeader>
                         <div className="overflow-hidden flex-grow">
-                            <PostNoticeForm 
-                                defaultStudentTarget={defaultTarget}
-                                onPost={() => setPostNoticeOpen(false)} 
-                                inCard={false}
-                            />
+                             <ScrollArea className="h-full pr-6">
+                                <PostNoticeForm 
+                                    defaultStudentTarget={defaultTarget}
+                                    onPost={() => setPostNoticeOpen(false)} 
+                                />
+                            </ScrollArea>
                         </div>
                     </DialogContent>
                 </Dialog>
