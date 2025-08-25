@@ -45,13 +45,6 @@ export const AnnouncementList: FC<{ initialAnnouncements: Announcement[] }> = ({
 
   return (
     <div className="space-y-8">
-       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-headline font-bold tracking-tight">Announcements</h2>
-          <p className="text-muted-foreground">Stay updated with the latest news and events on campus.</p>
-        </div>
-      </div>
-      
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
