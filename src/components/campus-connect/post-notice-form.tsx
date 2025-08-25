@@ -79,13 +79,25 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
   useEffect(() => {
     form.setValue('targetStudent', defaultStudentTarget);
   }, [defaultStudentTarget, form]);
+  
+  useEffect(() => {
+      if(targetStudentValue === 'all-departments') {
+        form.setValue('engineeringBranches', engineeringBranchesList.map(b => b.id));
+        form.setValue('ugBranches', ugBranchesList.map(b => b.id));
+        form.setValue('pgBranches', pgBranchesList.map(b => b.id));
+      }
+  }, [targetStudentValue, form])
 
 
   const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string; engineeringBranches?: string[], ugBranches?: string[], pgBranches?: string[] }) => {
     const { targetStudent, engineeringBranches, ugBranches, pgBranches, ...rest } = newAnnouncement;
     
     let audiences: string[] = [];
-    if (targetStudent === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
+    if (targetStudent === 'all-departments') {
+      if (engineeringBranches) audiences.push(...engineeringBranches);
+      if (ugBranches) audiences.push(...ugBranches);
+      if (pgBranches) audiences.push(...pgBranches);
+    } else if (targetStudent === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
         audiences = engineeringBranches;
         if (engineeringBranches.length === engineeringBranchesList.length) {
             audiences.push('engineering');
@@ -106,13 +118,15 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
 
     if (audiences.length === 0) audiences.push('all');
 
-    audiences.forEach(audience => {
+    const uniqueAudiences = [...new Set(audiences)];
+
+    uniqueAudiences.forEach(audience => {
          addAnnouncement({ ...rest, targetAudience: audience });
     })
     
     toast({
       title: "Announcement Posted!",
-      description: `Your new notice has been successfully posted to ${audiences.join(', ')}.`,
+      description: `Your new notice has been successfully posted to ${uniqueAudiences.join(', ')}.`,
     });
 
     form.reset({
@@ -205,6 +219,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                     </FormControl>
                     <SelectContent>
                         <SelectItem value="all">All</SelectItem>
+                        <SelectItem value="all-departments">All Departments</SelectItem>
                         <SelectItem value="ug">Undergraduate</SelectItem>
                         <SelectItem value="pg">Postgraduate</SelectItem>
                         <SelectItem value="engineering">All Engineering</SelectItem>
@@ -215,7 +230,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
             )}
             />
 
-            {targetStudentValue === 'engineering' && (
+            {(targetStudentValue === 'engineering' || targetStudentValue === 'all-departments') && (
                  <FormField
                     control={form.control}
                     name="engineeringBranches"
@@ -263,7 +278,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                 />
             )}
 
-            {targetStudentValue === 'ug' && (
+            {(targetStudentValue === 'ug' || targetStudentValue === 'all-departments') && (
                 <FormField
                     control={form.control}
                     name="ugBranches"
@@ -311,7 +326,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                 />
             )}
 
-            {targetStudentValue === 'pg' && (
+            {(targetStudentValue === 'pg' || targetStudentValue === 'all-departments') && (
                 <FormField
                     control={form.control}
                     name="pgBranches"
