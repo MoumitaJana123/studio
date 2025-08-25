@@ -42,6 +42,18 @@ export const AnnouncementDetail = ({
     }
   };
 
+  const handleDownloadNotice = () => {
+    const blob = new Blob([`Title: ${announcement.title}\n\n${announcement.content}`], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${announcement.title.replace(/ /g, '_')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl max-h-[90svh] flex flex-col">
@@ -95,12 +107,17 @@ export const AnnouncementDetail = ({
                 </Button>
             </div>
             <div className="flex gap-2">
-                {announcement.attachments && announcement.attachments.length > 0 && (
+                {announcement.attachments && announcement.attachments.length > 0 ? (
                     <Button variant="outline" asChild>
                       <a href={announcement.attachments[0].url} download={announcement.attachments[0].name}>
                         <Download className="mr-2 h-4 w-4" />
                         Download Attachment
                       </a>
+                    </Button>
+                ) : (
+                    <Button variant="outline" onClick={handleDownloadNotice}>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Notice
                     </Button>
                 )}
                 <Button onClick={() => onOpenChange(false)}>Close</Button>
