@@ -6,33 +6,36 @@ import { Header } from '@/components/campus-connect/header';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
 import { useAnnouncements } from '@/hooks/use-announcements';
 import { Library } from 'lucide-react';
+import { useParams } from 'next/navigation';
 
 
-const getAudienceFromSlug = (slug: string[]): string => {
-    if (slug.length === 1) {
-        if (slug[0] === 'ug' || slug[0] === 'pg') {
-            return slug[0];
+const getAudienceFromSlug = (slug: string | string[]): string => {
+    const slugArray = Array.isArray(slug) ? slug : [slug];
+    if (slugArray.length === 1) {
+        if (slugArray[0] === 'ug' || slugArray[0] === 'pg') {
+            return slugArray[0];
         }
     }
-    if (slug.length > 0 && slug[0] === 'engineering') {
-        if (slug.length === 2) {
-            return `engineering-${slug[1]}`; // e.g., 'engineering-cs'
+    if (slugArray.length > 0 && slugArray[0] === 'engineering') {
+        if (slugArray.length === 2) {
+            return `engineering-${slugArray[1]}`; // e.g., 'engineering-cs'
         }
         return 'engineering';
     }
     return 'all';
 };
 
-const getTitleFromSlug = (slug: string[]): string => {
-    if (slug.length === 1) {
-        if (slug[0] === 'ug') return 'Undergraduate Announcements';
-        if (slug[0] === 'pg') return 'Postgraduate Announcements';
+const getTitleFromSlug = (slug: string | string[]): string => {
+    const slugArray = Array.isArray(slug) ? slug : [slug];
+    if (slugArray.length === 1) {
+        if (slugArray[0] === 'ug') return 'Undergraduate Announcements';
+        if (slugArray[0] === 'pg') return 'Postgraduate Announcements';
     }
-    if (slug[0] === 'engineering') {
-        if (slug.length === 2) {
-            if (slug[1] === 'cs') return 'Computer Science Engineering';
-            if (slug[1] === 'mechanical') return 'Mechanical Engineering';
-            if (slug[1] === 'electronics') return 'Electronics Engineering';
+    if (slugArray.length > 0 && slugArray[0] === 'engineering') {
+        if (slugArray.length === 2) {
+            if (slugArray[1] === 'cs') return 'Computer Science Engineering';
+            if (slugArray[1] === 'mechanical') return 'Mechanical Engineering';
+            if (slugArray[1] === 'electronics') return 'Electronics Engineering';
         }
         return 'Engineering Announcements';
     }
@@ -40,10 +43,12 @@ const getTitleFromSlug = (slug: string[]): string => {
 }
 
 
-export default function DegreePage({ params }: { params: { slug: string[] } }) {
+export default function DegreePage() {
+  const params = useParams();
+  const { slug } = params;
   const { announcements } = useAnnouncements();
-  const audience = getAudienceFromSlug(params.slug || []);
-  const pageTitle = getTitleFromSlug(params.slug || []);
+  const audience = getAudienceFromSlug(slug || []);
+  const pageTitle = getTitleFromSlug(slug || []);
 
   const filteredAnnouncements = announcements.filter(ann => {
     // General announcements (no target audience) should not show on specific degree pages unless it's the 'all' page.
