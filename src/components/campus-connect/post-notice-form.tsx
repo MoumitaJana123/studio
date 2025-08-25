@@ -18,11 +18,18 @@ const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
   content: z.string().min(50, 'Content must be at least 50 characters long.'),
   category: z.enum(['Events', 'Deadlines', 'General', 'Sports', 'Examination']),
+  targetAudience: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
-export const PostNoticeForm = () => {
+interface PostNoticeFormProps {
+    targetAudience?: string;
+    onFormSubmit?: () => void;
+    showCancelButton?: boolean;
+}
+
+export const PostNoticeForm = ({ targetAudience, onFormSubmit, showCancelButton = true }: PostNoticeFormProps) => {
   const { toast } = useToast();
   const router = useRouter();
   const { addAnnouncement } = useAnnouncements();
@@ -33,6 +40,7 @@ export const PostNoticeForm = () => {
       title: '',
       content: '',
       category: 'General',
+      targetAudience: targetAudience || '',
     },
   });
 
@@ -45,7 +53,12 @@ export const PostNoticeForm = () => {
     });
 
     form.reset();
-    router.push('/');
+
+    if (onFormSubmit) {
+      onFormSubmit();
+    } else {
+      router.push('/');
+    }
   };
 
   const onSubmit = (values: FormValues) => {
@@ -115,7 +128,7 @@ export const PostNoticeForm = () => {
                 )}
                 />
                 <div className="flex justify-end gap-2">
-                    <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
+                    {showCancelButton && <Button type="button" variant="outline" onClick={() => onFormSubmit ? onFormSubmit() : router.back()}>Cancel</Button>}
                     <Button type="submit">Post Announcement</Button>
                 </div>
             </form>
