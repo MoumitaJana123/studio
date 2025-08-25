@@ -1,10 +1,8 @@
 
 'use client'
-import { useState } from 'react';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
 import { Header } from '@/components/campus-connect/header';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Bookmark } from 'lucide-react';
 import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
 import { AnnouncementCard } from '@/components/campus-connect/announcement-card';
