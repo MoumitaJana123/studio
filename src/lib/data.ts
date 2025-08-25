@@ -10,6 +10,7 @@ export const announcements: Announcement[] = [
     createdAt: '2024-08-10T10:00:00Z',
     read: false,
     attachments: [{ name: 'Event_Brochure.pdf', url: '#' }],
+    targetAudience: 'engineering',
   },
   {
     id: '2',
@@ -46,6 +47,7 @@ export const announcements: Announcement[] = [
     category: 'Events',
     createdAt: '2024-07-29T16:00:00Z',
     read: true,
+    targetAudience: 'pg',
   },
    {
     id: '9',
@@ -74,6 +76,7 @@ export const announcements: Announcement[] = [
     category: 'Sports',
     createdAt: '2024-08-11T15:00:00Z',
     read: false,
+    targetAudience: 'ug',
   },
   {
     id: '8',
@@ -83,5 +86,35 @@ export const announcements: Announcement[] = [
     category: 'Deadlines',
     createdAt: '2024-08-15T11:00:00Z',
     read: false,
+  },
+  {
+    id: '10',
+    title: 'CS Department Hackathon',
+    content: 'The Computer Science department is organizing a 24-hour hackathon on September 5th. All CS students are invited to participate. Form teams and build something amazing! More details to follow.',
+    author: { name: 'CS Department', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Events',
+    createdAt: '2024-08-22T10:00:00Z',
+    read: false,
+    targetAudience: 'engineering-cs',
+  },
+  {
+    id: '11',
+    title: 'Mechanical Engineering Workshop',
+    content: 'A hands-on workshop on 3D printing and CAD modeling will be held for all Mechanical Engineering students on September 8th.',
+    author: { name: 'Mechanical Dept.', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Events',
+    createdAt: '2024-08-23T11:00:00Z',
+    read: false,
+    targetAudience: 'engineering-mechanical',
+  },
+  {
+    id: '12',
+    title: 'PG Research Symposium',
+    content: 'All postgraduate students are invited to present their research at the annual symposium on October 1st. Abstract submission deadline is September 15th.',
+    author: { name: 'Graduate School', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Deadlines',
+    createdAt: '2024-08-25T14:00:00Z',
+    read: false,
+    targetAudience: 'pg',
   }
 ];

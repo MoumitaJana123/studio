@@ -1,0 +1,80 @@
+
+import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarNav } from '@/components/campus-connect/sidebar-nav';
+import { Header } from '@/components/campus-connect/header';
+import { AnnouncementList } from '@/components/campus-connect/announcement-list';
+import { announcements } from '@/lib/data';
+import type { Announcement } from '@/lib/types';
+import { Library } from 'lucide-react';
+
+const getAudienceFromSlug = (slug: string[]): string => {
+    if (slug.length === 1) {
+        return slug[0]; // 'ug' or 'pg'
+    }
+    if (slug.length > 1 && slug[0] === 'engineering') {
+        if (slug.length === 2) {
+            return `engineering-${slug[1]}`; // 'engineering-cs'
+        }
+        return 'engineering';
+    }
+    return 'all';
+};
+
+const getTitleFromSlug = (slug: string[]): string => {
+    if (slug.length === 1) {
+        if (slug[0] === 'ug') return 'Undergraduate Announcements';
+        if (slug[0] === 'pg') return 'Postgraduate Announcements';
+    }
+    if (slug[0] === 'engineering') {
+        if (slug.length === 2) {
+            if (slug[1] === 'cs') return 'Computer Science Engineering';
+            if (slug[1] === 'mechanical') return 'Mechanical Engineering';
+            if (slug[1] === 'electronics') return 'Electronics Engineering';
+        }
+        return 'Engineering Announcements';
+    }
+    return 'Announcements';
+}
+
+
+export default function DegreePage({ params }: { params: { slug: string[] } }) {
+  const audience = getAudienceFromSlug(params.slug || []);
+  const pageTitle = getTitleFromSlug(params.slug || []);
+
+  const filteredAnnouncements = announcements.filter(ann => {
+    if (audience === 'all') return true;
+    // Show announcements for specific branch + general engineering announcements
+    if (audience.startsWith('engineering-')) {
+        return ann.targetAudience === audience || ann.targetAudience === 'engineering'
+    }
+    return ann.targetAudience === audience;
+  });
+
+  return (
+    <SidebarProvider defaultOpen={true}>
+      <Sidebar>
+        <SidebarNav />
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        <main className="p-4 sm:p-6 lg:p-8">
+            <div className="flex items-center gap-4 mb-8">
+                <Library className="h-8 w-8 text-primary"/>
+                <div>
+                    <h2 className="text-3xl font-headline font-bold tracking-tight">{pageTitle}</h2>
+                    <p className="text-muted-foreground">Notices and updates relevant to your degree.</p>
+                </div>
+            </div>
+            {filteredAnnouncements.length > 0 ? (
+                 <AnnouncementList initialAnnouncements={filteredAnnouncements} isMinimal={true} />
+            ) : (
+                <div className="text-center py-16 border-2 border-dashed rounded-lg">
+                    <h3 className="text-xl font-semibold">No Specific Announcements</h3>
+                    <p className="text-muted-foreground mt-2">There are no announcements specifically for this section right now.</p>
+                </div>
+            )}
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}

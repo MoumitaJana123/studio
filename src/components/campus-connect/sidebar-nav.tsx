@@ -29,6 +29,7 @@ const Logo = () => (
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const [isDegreesOpen, setDegreesOpen] = useState(false);
   const [isEngineeringOpen, setEngineeringOpen] = useState(false);
 
 
@@ -52,9 +53,9 @@ export function SidebarNav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Collapsible>
+            <Collapsible open={isDegreesOpen} onOpenChange={setDegreesOpen}>
               <CollapsibleTrigger className="w-full">
-                <SidebarMenuButton tooltip="Degrees" className="w-full justify-between">
+                <SidebarMenuButton tooltip="Degrees" className="w-full justify-between" isActive={pathname.startsWith('/degree')}>
                   <div className="flex items-center gap-2">
                     <Library />
                     <span className="group-data-[collapsible=icon]:hidden">Degrees</span>
@@ -65,15 +66,15 @@ export function SidebarNav() {
               <CollapsibleContent>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="#">UG</SidebarMenuSubButton>
+                    <SidebarMenuSubButton href="/degree/ug" isActive={pathname === '/degree/ug'}>UG</SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="#">PG</SidebarMenuSubButton>
+                    <SidebarMenuSubButton href="/degree/pg" isActive={pathname === '/degree/pg'}>PG</SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <Collapsible open={isEngineeringOpen} onOpenChange={setEngineeringOpen}>
                        <CollapsibleTrigger className="w-full">
-                         <SidebarMenuSubButton className="w-full justify-between">
+                         <SidebarMenuSubButton className="w-full justify-between" isActive={pathname.startsWith('/degree/engineering')}>
                             <span>Engineering</span>
                             <ChevronsUpDown className="h-4 w-4"/>
                          </SidebarMenuSubButton>
@@ -81,13 +82,16 @@ export function SidebarNav() {
                        <CollapsibleContent>
                             <SidebarMenuSub>
                                 <SidebarMenuSubItem>
-                                    <SidebarMenuSubButton href="#">Computer Science</SidebarMenuSubButton>
+                                    <SidebarMenuSubButton href="/degree/engineering" isActive={pathname === '/degree/engineering'}>All Engineering</SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                 <SidebarMenuSubItem>
-                                    <SidebarMenuSubButton href="#">Mechanical</SidebarMenuSubButton>
+                                    <SidebarMenuSubButton href="/degree/engineering/cs" isActive={pathname === '/degree/engineering/cs'}>Computer Science</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="/degree/engineering/mechanical" isActive={pathname === '/degree/engineering/mechanical'}>Mechanical</SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                                  <SidebarMenuSubItem>
-                                    <SidebarMenuSubButton href="#">Electronics</SidebarMenuSubButton>
+                                    <SidebarMenuSubButton href="/degree/engineering/electronics" isActive={pathname === '/degree/engineering/electronics'}>Electronics</SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                             </SidebarMenuSub>
                        </CollapsibleContent>

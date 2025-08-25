@@ -10,4 +10,5 @@ export type Announcement = {
   createdAt: string;
   read: boolean;
   attachments?: { name: string; url: string }[];
+  targetAudience?: string; // e.g. 'ug', 'pg', 'engineering', 'engineering-cs'
 };
