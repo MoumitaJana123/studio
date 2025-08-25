@@ -12,6 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '../ui/card';
 import { useAnnouncements } from '@/hooks/use-announcements';
+import { useEffect } from 'react';
 
 const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
@@ -22,7 +23,13 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export const PostNoticeForm = () => {
+interface PostNoticeFormProps {
+    defaultAudience?: string;
+    onPost?: () => void;
+    inCard?: boolean;
+}
+
+export const PostNoticeForm = ({ defaultAudience = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
   const { toast } = useToast();
   const { addAnnouncement } = useAnnouncements();
 
@@ -32,11 +39,16 @@ export const PostNoticeForm = () => {
       title: '',
       content: '',
       category: 'General',
-      targetAudience: 'all',
+      targetAudience: defaultAudience,
     },
   });
 
-  const onPost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'>) => {
+  useEffect(() => {
+    form.setValue('targetAudience', defaultAudience);
+  }, [defaultAudience, form]);
+
+
+  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'>) => {
     addAnnouncement(newAnnouncement);
     
     toast({
@@ -44,11 +56,17 @@ export const PostNoticeForm = () => {
       description: "Your new notice has been successfully posted.",
     });
 
-    form.reset();
+    form.reset({
+        title: '',
+        content: '',
+        category: 'General',
+        targetAudience: defaultAudience
+    });
+    onPost?.();
   };
 
   const onSubmit = (values: FormValues) => {
-    onPost({
+    handlePost({
       ...values,
       author: {
         name: 'Admin',
@@ -58,93 +76,101 @@ export const PostNoticeForm = () => {
     });
   };
 
-  return (
-    <Card>
-        <CardContent className="p-6">
-            <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                control={form.control}
-                name="title"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Title</FormLabel>
+  const FormContent = (
+     <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+            control={form.control}
+            name="title"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Title</FormLabel>
+                <FormControl>
+                    <Input placeholder="e.g., Annual Tech Fest Announced" {...field} />
+                </FormControl>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
+            <FormField
+            control={form.control}
+            name="content"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Content</FormLabel>
+                <FormControl>
+                    <Textarea placeholder="Provide all the details about the announcement..." rows={8} {...field} />
+                </FormControl>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
+            <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Category</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                        <Input placeholder="e.g., Annual Tech Fest Announced" {...field} />
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
                     </FormControl>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
+                    <SelectContent>
+                    <SelectItem value="General">General</SelectItem>
+                    <SelectItem value="Events">Events</SelectItem>
+                    <SelectItem value="Deadlines">Deadlines</SelectItem>
+                    <SelectItem value="Sports">Sports</SelectItem>
+                    <SelectItem value="Examination">Examination</SelectItem>
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
                 <FormField
-                control={form.control}
-                name="content"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Content</FormLabel>
+            control={form.control}
+            name="targetAudience"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Target Audience</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
-                        <Textarea placeholder="Provide all the details about the announcement..." rows={8} {...field} />
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select an audience" />
+                    </SelectTrigger>
                     </FormControl>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-                <FormField
-                control={form.control}
-                name="category"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Category</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Select a category" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                        <SelectItem value="General">General</SelectItem>
-                        <SelectItem value="Events">Events</SelectItem>
-                        <SelectItem value="Deadlines">Deadlines</SelectItem>
-                        <SelectItem value="Sports">Sports</SelectItem>
-                        <SelectItem value="Examination">Examination</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-                 <FormField
-                control={form.control}
-                name="targetAudience"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Target Audience</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Select an audience" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                            <SelectItem value="all">All</SelectItem>
-                            <SelectItem value="ug">Undergraduate</SelectItem>
-                            <SelectItem value="pg">Postgraduate</SelectItem>
-                            <SelectItem value="engineering">All Engineering</SelectItem>
-                            <SelectItem value="engineering-cs">Computer Science</SelectItem>
-                            <SelectItem value="engineering-mechanical">Mechanical</SelectItem>
-                            <SelectItem value="engineering-electronics">Electronics</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-                <div className="flex justify-end gap-2">
-                    <Button type="submit">Post Announcement</Button>
-                </div>
-            </form>
-            </Form>
-        </CardContent>
-    </Card>
+                    <SelectContent>
+                        <SelectItem value="all">All</SelectItem>
+                        <SelectItem value="ug">Undergraduate</SelectItem>
+                        <SelectItem value="pg">Postgraduate</SelectItem>
+                        <SelectItem value="engineering">All Engineering</SelectItem>
+                        <SelectItem value="engineering-cs">Computer Science</SelectItem>
+                        <SelectItem value="engineering-mechanical">Mechanical</SelectItem>
+                        <SelectItem value="engineering-electronics">Electronics</SelectItem>
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
+            <div className="flex justify-end gap-2">
+                <Button type="submit">Post Announcement</Button>
+            </div>
+        </form>
+    </Form>
   );
+
+  if (inCard) {
+    return (
+        <Card>
+            <CardContent className="p-6">
+                {FormContent}
+            </CardContent>
+        </Card>
+    )
+  }
+
+  return FormContent;
 };
