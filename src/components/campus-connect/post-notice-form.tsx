@@ -30,7 +30,6 @@ type FormValues = z.infer<typeof formSchema>;
 interface PostNoticeFormProps {
     defaultStudentTarget?: string;
     onPost?: () => void;
-    inCard?: boolean;
 }
 
 const engineeringBranchesList = [
@@ -57,7 +56,7 @@ const pgBranchesList = [
     { id: 'pg-msc-botany', label: 'M.Sc. in Botany' },
 ];
 
-export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
+export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNoticeFormProps) => {
   const { toast } = useToast();
   const { addAnnouncement } = useAnnouncements();
 
@@ -152,7 +151,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
     });
   };
 
-  const FormContent = (
+  return (
      <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
@@ -380,9 +379,4 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
         </form>
     </Form>
   );
-
-  const Container = inCard ? 'div' : ScrollArea;
-  const props = inCard ? {} : { className: "h-full pr-6" };
-
-  return <Container {...props}>{FormContent}</Container>;
 };

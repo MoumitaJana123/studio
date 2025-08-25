@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { PostNoticeForm } from '@/components/campus-connect/post-notice-form';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function AllAnnouncementsPage() {
   const { announcements } = useAnnouncements();
@@ -32,11 +33,12 @@ export default function AllAnnouncementsPage() {
                     <DialogTitle>Post a New Notice</DialogTitle>
                 </DialogHeader>
                 <div className="overflow-hidden flex-grow">
-                    <PostNoticeForm 
-                        defaultStudentTarget="all"
-                        onPost={() => setPostNoticeOpen(false)} 
-                        inCard={false}
-                    />
+                     <ScrollArea className="h-full pr-6">
+                        <PostNoticeForm 
+                            defaultStudentTarget="all"
+                            onPost={() => setPostNoticeOpen(false)} 
+                        />
+                    </ScrollArea>
                 </div>
             </DialogContent>
         </Dialog>
