@@ -96,9 +96,9 @@ export function SidebarNav() {
             </Collapsible>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <SidebarMenuButton href="/admin" isActive={pathname === '/admin'} tooltip="Admin">
-              <Shield />
-              <span className="group-data-[collapsible=icon]:hidden">Admin</span>
+            <SidebarMenuButton href="/library" isActive={pathname === '/library'} tooltip="My Library">
+              <Library />
+              <span className="group-data-[collapsible=icon]:hidden">My Library</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
