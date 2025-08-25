@@ -78,24 +78,13 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
     form.setValue('targetAudience', defaultStudentTarget);
   }, [defaultStudentTarget, form]);
   
-  useEffect(() => {
-      if(targetAudienceValue === 'all-departments') {
-        form.setValue('engineeringBranches', engineeringBranchesList.map(b => b.id));
-        form.setValue('ugBranches', ugBranchesList.map(b => b.id));
-        form.setValue('pgBranches', pgBranchesList.map(b => b.id));
-      }
-  }, [targetAudienceValue, form])
 
 
   const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'> & { targetAudience?: string; engineeringBranches?: string[], ugBranches?: string[], pgBranches?: string[] }) => {
     const { targetAudience, engineeringBranches, ugBranches, pgBranches, ...rest } = newAnnouncement;
     
     let audiences: string[] = [];
-    if (targetAudience === 'all-departments') {
-      if (engineeringBranches) audiences.push(...engineeringBranches);
-      if (ugBranches) audiences.push(...ugBranches);
-      if (pgBranches) audiences.push(...pgBranches);
-    } else if (targetAudience === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
+    if (targetAudience === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
         audiences = engineeringBranches;
         if (engineeringBranches.length === engineeringBranchesList.length) {
             audiences.push('engineering');
@@ -208,7 +197,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
             name="targetAudience"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Target Audience</FormLabel>
+                <FormLabel>Target Student</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
@@ -217,7 +206,6 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
                     </FormControl>
                     <SelectContent>
                         <SelectItem value="all">All</SelectItem>
-                        <SelectItem value="all-departments">All Departments</SelectItem>
                         <SelectItem value="ug">Undergraduate</SelectItem>
                         <SelectItem value="pg">Postgraduate</SelectItem>
                         <SelectItem value="engineering">All Engineering</SelectItem>
@@ -228,7 +216,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
             )}
             />
 
-            {(targetAudienceValue === 'engineering' || targetAudienceValue === 'all-departments') && (
+            {(targetAudienceValue === 'engineering') && (
                  <FormField
                     control={form.control}
                     name="engineeringBranches"
@@ -276,7 +264,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
                 />
             )}
 
-            {(targetAudienceValue === 'ug' || targetAudienceValue === 'all-departments') && (
+            {(targetAudienceValue === 'ug') && (
                 <FormField
                     control={form.control}
                     name="ugBranches"
@@ -324,7 +312,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
                 />
             )}
 
-            {(targetAudienceValue === 'pg' || targetAudienceValue === 'all-departments') && (
+            {(targetAudienceValue === 'pg') && (
                 <FormField
                     control={form.control}
                     name="pgBranches"
@@ -379,3 +367,5 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost }: PostNot
     </Form>
   );
 };
+
+    
