@@ -66,7 +66,11 @@ export default function DegreePage({ params }: { params: { slug: string[] } }) {
                 </div>
             </div>
             {filteredAnnouncements.length > 0 ? (
-                 <AnnouncementList initialAnnouncements={filteredAnnouncements} isMinimal={true} />
+                 <div className="space-y-8">
+                    {filteredAnnouncements.map((ann) => (
+                    <AnnouncementCard key={ann.id} announcement={ann} />
+                    ))}
+                </div>
             ) : (
                 <div className="text-center py-16 border-2 border-dashed rounded-lg">
                     <h3 className="text-xl font-semibold">No Specific Announcements</h3>
