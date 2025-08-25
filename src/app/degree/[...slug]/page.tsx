@@ -9,11 +9,13 @@ import { AnnouncementCard } from '@/components/campus-connect/announcement-card'
 
 const getAudienceFromSlug = (slug: string[]): string => {
     if (slug.length === 1) {
-        return slug[0]; // 'ug' or 'pg'
+        if (slug[0] === 'ug' || slug[0] === 'pg') {
+            return slug[0];
+        }
     }
-    if (slug.length > 1 && slug[0] === 'engineering') {
+    if (slug.length > 0 && slug[0] === 'engineering') {
         if (slug.length === 2) {
-            return `engineering-${slug[1]}`; // 'engineering-cs'
+            return `engineering-${slug[1]}`; // e.g., 'engineering-cs'
         }
         return 'engineering';
     }
@@ -33,7 +35,7 @@ const getTitleFromSlug = (slug: string[]): string => {
         }
         return 'Engineering Announcements';
     }
-    return 'Announcements';
+    return 'All Announcements';
 }
 
 
@@ -42,11 +44,16 @@ export default function DegreePage({ params }: { params: { slug: string[] } }) {
   const pageTitle = getTitleFromSlug(params.slug || []);
 
   const filteredAnnouncements = announcements.filter(ann => {
-    if (audience === 'all') return true;
+    // General announcements (no target audience) should not show on specific degree pages unless it's the 'all' page.
+    if (audience === 'all') {
+        return !ann.targetAudience || ann.targetAudience === 'all';
+    }
+    
     // Show announcements for specific branch + general engineering announcements
     if (audience.startsWith('engineering-')) {
         return ann.targetAudience === audience || ann.targetAudience === 'engineering'
     }
+    // Show UG/PG announcements
     return ann.targetAudience === audience;
   });
 
