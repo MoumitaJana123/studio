@@ -13,12 +13,14 @@ import { useToast } from '@/hooks/use-toast';
 import { useAnnouncements } from '@/hooks/use-announcements';
 import { useEffect } from 'react';
 import { ScrollArea } from '../ui/scroll-area';
+import { Checkbox } from '../ui/checkbox';
 
 const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
   content: z.string().min(50, 'Content must be at least 50 characters long.'),
   category: z.enum(['Events', 'Deadlines', 'General', 'Sports', 'Examination']),
   targetStudent: z.string().optional(),
+  engineeringBranches: z.array(z.string()).optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -28,6 +30,12 @@ interface PostNoticeFormProps {
     onPost?: () => void;
     inCard?: boolean;
 }
+
+const engineeringBranchesList = [
+    { id: 'engineering-cs', label: 'Computer Science Engineering' },
+    { id: 'engineering-mechanical', label: 'Mechanical Engineering' },
+    { id: 'engineering-electrical', label: 'Electrical Engineering' },
+];
 
 export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
   const { toast } = useToast();
@@ -40,28 +48,47 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
       content: '',
       category: 'General',
       targetStudent: defaultStudentTarget,
+      engineeringBranches: [],
     },
   });
+
+  const targetStudentValue = form.watch('targetStudent');
 
   useEffect(() => {
     form.setValue('targetStudent', defaultStudentTarget);
   }, [defaultStudentTarget, form]);
 
 
-  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string }) => {
-    const { targetStudent, ...rest } = newAnnouncement;
-    addAnnouncement({ ...rest, targetAudience: targetStudent });
+  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string; engineeringBranches?: string[] }) => {
+    const { targetStudent, engineeringBranches, ...rest } = newAnnouncement;
+    
+    let audiences: string[] = [];
+    if (targetStudent === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
+        audiences = engineeringBranches;
+        if (engineeringBranches.length === engineeringBranchesList.length) {
+            audiences.push('engineering'); // If all are selected, target general engineering too
+        }
+    } else if (targetStudent) {
+        audiences.push(targetStudent);
+    }
+
+    if (audiences.length === 0) audiences.push('all');
+
+    audiences.forEach(audience => {
+         addAnnouncement({ ...rest, targetAudience: audience });
+    })
     
     toast({
       title: "Announcement Posted!",
-      description: "Your new notice has been successfully posted.",
+      description: `Your new notice has been successfully posted to ${audiences.join(', ')}.`,
     });
 
     form.reset({
         title: '',
         content: '',
         category: 'General',
-        targetStudent: defaultStudentTarget
+        targetStudent: defaultStudentTarget,
+        engineeringBranches: [],
     });
     onPost?.();
   };
@@ -130,7 +157,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                 </FormItem>
             )}
             />
-                <FormField
+            <FormField
             control={form.control}
             name="targetStudent"
             render={({ field }) => (
@@ -147,15 +174,61 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                         <SelectItem value="ug">Undergraduate</SelectItem>
                         <SelectItem value="pg">Postgraduate</SelectItem>
                         <SelectItem value="engineering">All Engineering</SelectItem>
-                        <SelectItem value="engineering-cs">Computer Science Engineering</SelectItem>
-                        <SelectItem value="engineering-mechanical">Mechanical Engineering</SelectItem>
-                        <SelectItem value="engineering-electrical">Electrical Engineering</SelectItem>
                     </SelectContent>
                 </Select>
                 <FormMessage />
                 </FormItem>
             )}
             />
+
+            {targetStudentValue === 'engineering' && (
+                 <FormField
+                    control={form.control}
+                    name="engineeringBranches"
+                    render={() => (
+                        <FormItem>
+                            <div className="mb-4">
+                                <FormLabel className="text-base">Engineering Branches</FormLabel>
+                            </div>
+                             {engineeringBranchesList.map((item) => (
+                                <FormField
+                                key={item.id}
+                                control={form.control}
+                                name="engineeringBranches"
+                                render={({ field }) => {
+                                    return (
+                                    <FormItem
+                                        key={item.id}
+                                        className="flex flex-row items-start space-x-3 space-y-0"
+                                    >
+                                        <FormControl>
+                                        <Checkbox
+                                            checked={field.value?.includes(item.id)}
+                                            onCheckedChange={(checked) => {
+                                            return checked
+                                                ? field.onChange([...(field.value || []), item.id])
+                                                : field.onChange(
+                                                    field.value?.filter(
+                                                        (value) => value !== item.id
+                                                    )
+                                                    )
+                                            }}
+                                        />
+                                        </FormControl>
+                                        <FormLabel className="font-normal">
+                                        {item.label}
+                                        </FormLabel>
+                                    </FormItem>
+                                    )
+                                }}
+                                />
+                            ))}
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            )}
+            
             <div className="flex justify-end gap-2">
                 <Button type="submit">Post Announcement</Button>
             </div>
