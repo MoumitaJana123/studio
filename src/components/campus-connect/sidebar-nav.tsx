@@ -47,12 +47,6 @@ export function SidebarNav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/library" isActive={pathname === '/library'} tooltip="My Library">
-              <Bookmark />
-              <span className="group-data-[collapsible=icon]:hidden">My Library</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <Collapsible open={isDegreesOpen} onOpenChange={setDegreesOpen}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton tooltip="Degrees" className="w-full justify-between" isActive={pathname.startsWith('/degree')}>
