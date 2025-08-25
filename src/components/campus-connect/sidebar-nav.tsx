@@ -8,10 +8,15 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarContent,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
-import { Home, Bookmark, Settings, GraduationCap, LogOut } from 'lucide-react';
+import { Home, Bookmark, Settings, GraduationCap, LogOut, Library, ChevronsUpDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { useState } from 'react';
 
 const Logo = () => (
     <div className="flex items-center gap-2 px-2">
@@ -24,6 +29,8 @@ const Logo = () => (
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const [isEngineeringOpen, setEngineeringOpen] = useState(false);
+
 
   return (
     <>
@@ -43,6 +50,52 @@ export function SidebarNav() {
               <Bookmark />
               <span className="group-data-[collapsible=icon]:hidden">Saved Announcements</span>
             </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Collapsible>
+              <CollapsibleTrigger className="w-full">
+                <SidebarMenuButton tooltip="Degrees" className="w-full justify-between">
+                  <div className="flex items-center gap-2">
+                    <Library />
+                    <span className="group-data-[collapsible=icon]:hidden">Degrees</span>
+                  </div>
+                  <ChevronsUpDown className="h-4 w-4 group-data-[collapsible=icon]:hidden" />
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton href="#">UG</SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton href="#">PG</SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <Collapsible open={isEngineeringOpen} onOpenChange={setEngineeringOpen}>
+                       <CollapsibleTrigger className="w-full">
+                         <SidebarMenuSubButton className="w-full justify-between">
+                            <span>Engineering</span>
+                            <ChevronsUpDown className="h-4 w-4"/>
+                         </SidebarMenuSubButton>
+                       </CollapsibleTrigger>
+                       <CollapsibleContent>
+                            <SidebarMenuSub>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="#">Computer Science</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="#">Mechanical</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                 <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton href="#">Electronics</SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                            </SidebarMenuSub>
+                       </CollapsibleContent>
+                    </Collapsible>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
