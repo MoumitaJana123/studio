@@ -15,7 +15,7 @@ const AnnouncementGrid = ({ announcements }: { announcements: ReturnType<typeof 
         return (
             <div className="text-center py-16 border-2 border-dashed rounded-lg">
                 <h3 className="text-xl font-semibold">No Announcements Found</h3>
-                <p className="text-muted-foreground mt-2">This section is currently empty.</p>
+                <p className="text-muted-foreground mt-2">This section is currently empty. You can save or download announcements from the main feed.</p>
             </div>
         );
     }
