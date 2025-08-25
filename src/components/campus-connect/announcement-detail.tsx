@@ -51,16 +51,18 @@ export const AnnouncementDetail = ({
             <span>{announcement.category}</span>
           </div>
           <DialogTitle className="text-2xl font-headline mt-2">{announcement.title}</DialogTitle>
-          <DialogDescription className="flex items-center gap-4 pt-2">
-            <div className="flex items-center gap-2">
-              <Avatar className="h-6 w-6">
-                <AvatarImage src={announcement.author.avatarUrl} alt={announcement.author.name} data-ai-hint="person" />
-                <AvatarFallback>{announcement.author.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <span>{announcement.author.name}</span>
+          <DialogDescription asChild>
+            <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src={announcement.author.avatarUrl} alt={announcement.author.name} data-ai-hint="person" />
+                  <AvatarFallback>{announcement.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span>{announcement.author.name}</span>
+              </div>
+              <span>&bull;</span>
+              <span>{format(new Date(announcement.createdAt), 'MMMM d, yyyy')}</span>
             </div>
-            <span>&bull;</span>
-            <span>{format(new Date(announcement.createdAt), 'MMMM d, yyyy')}</span>
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 text-sm leading-relaxed overflow-y-auto flex-grow">
