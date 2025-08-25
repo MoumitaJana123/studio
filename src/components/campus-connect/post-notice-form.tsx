@@ -22,6 +22,7 @@ const formSchema = z.object({
   targetStudent: z.string().optional(),
   engineeringBranches: z.array(z.string()).optional(),
   ugBranches: z.array(z.string()).optional(),
+  pgBranches: z.array(z.string()).optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -47,6 +48,15 @@ const ugBranchesList = [
     { id: 'ug-bsc-botany', label: 'B.Sc. in Botany' },
 ];
 
+const pgBranchesList = [
+    { id: 'pg-msc-cs', label: 'M.Sc. in Computer Science' },
+    { id: 'pg-mca', label: 'MCA' },
+    { id: 'pg-msc-physics', label: 'M.Sc. in Physics' },
+    { id: 'pg-msc-math', label: 'M.Sc. in Math' },
+    { id: 'pg-msc-zoology', label: 'M.Sc. in Zoology' },
+    { id: 'pg-msc-botany', label: 'M.Sc. in Botany' },
+];
+
 export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = true }: PostNoticeFormProps) => {
   const { toast } = useToast();
   const { addAnnouncement } = useAnnouncements();
@@ -60,6 +70,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
       targetStudent: defaultStudentTarget,
       engineeringBranches: [],
       ugBranches: [],
+      pgBranches: [],
     },
   });
 
@@ -70,8 +81,8 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
   }, [defaultStudentTarget, form]);
 
 
-  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string; engineeringBranches?: string[], ugBranches?: string[] }) => {
-    const { targetStudent, engineeringBranches, ugBranches, ...rest } = newAnnouncement;
+  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string; engineeringBranches?: string[], ugBranches?: string[], pgBranches?: string[] }) => {
+    const { targetStudent, engineeringBranches, ugBranches, pgBranches, ...rest } = newAnnouncement;
     
     let audiences: string[] = [];
     if (targetStudent === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
@@ -83,6 +94,11 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
         audiences = ugBranches;
         if (ugBranches.length === ugBranchesList.length) {
             audiences.push('ug');
+        }
+    } else if (targetStudent === 'pg' && pgBranches && pgBranches.length > 0) {
+        audiences = pgBranches;
+        if (pgBranches.length === pgBranchesList.length) {
+            audiences.push('pg');
         }
     } else if (targetStudent) {
         audiences.push(targetStudent);
@@ -106,6 +122,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
         targetStudent: defaultStudentTarget,
         engineeringBranches: [],
         ugBranches: [],
+        pgBranches: [],
     });
     onPost?.();
   };
@@ -260,6 +277,54 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                                 key={item.id}
                                 control={form.control}
                                 name="ugBranches"
+                                render={({ field }) => {
+                                    return (
+                                    <FormItem
+                                        key={item.id}
+                                        className="flex flex-row items-start space-x-3 space-y-0"
+                                    >
+                                        <FormControl>
+                                        <Checkbox
+                                            checked={field.value?.includes(item.id)}
+                                            onCheckedChange={(checked) => {
+                                            return checked
+                                                ? field.onChange([...(field.value || []), item.id])
+                                                : field.onChange(
+                                                    field.value?.filter(
+                                                        (value) => value !== item.id
+                                                    )
+                                                    )
+                                            }}
+                                        />
+                                        </FormControl>
+                                        <FormLabel className="font-normal">
+                                        {item.label}
+                                        </FormLabel>
+                                    </FormItem>
+                                    )
+                                }}
+                                />
+                            ))}
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            )}
+
+            {targetStudentValue === 'pg' && (
+                <FormField
+                    control={form.control}
+                    name="pgBranches"
+                    render={() => (
+                        <FormItem>
+                            <div className="mb-4">
+                                <FormLabel className="text-base">Postgraduate Branches</FormLabel>
+                            </div>
+                            {pgBranchesList.map((item) => (
+                                <FormField
+                                key={item.id}
+                                control={form.control}
+                                name="pgBranches"
                                 render={({ field }) => {
                                     return (
                                     <FormItem

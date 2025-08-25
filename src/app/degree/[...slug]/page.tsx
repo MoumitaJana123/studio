@@ -11,50 +11,62 @@ import { useParams } from 'next/navigation';
 
 const getAudienceFromSlug = (slug: string | string[]): string => {
     const slugArray = Array.isArray(slug) ? slug : [slug];
-    if (slugArray.length === 1) {
-        if (slugArray[0] === 'ug' || slugArray[0] === 'pg') {
-            return slugArray[0];
+    if (slugArray.length > 0) {
+        if (slugArray[0] === 'engineering') {
+            if (slugArray.length === 2) {
+                return `engineering-${slugArray[1]}`; // e.g., 'engineering-cs'
+            }
+            return 'engineering';
         }
-    }
-    if (slugArray.length > 0 && slugArray[0] === 'engineering') {
-        if (slugArray.length === 2) {
-            return `engineering-${slugArray[1]}`; // e.g., 'engineering-cs'
+         if (slugArray[0] === 'ug') {
+            if (slugArray.length === 2) {
+                return `ug-${slugArray[1]}`; // e.g., 'ug-bsc-cs'
+            }
+            return 'ug';
         }
-        return 'engineering';
-    }
-     if (slugArray.length > 0 && slugArray[0] === 'ug') {
-        if (slugArray.length === 2) {
-            return `ug-${slugArray[1]}`; // e.g., 'ug-bsc-cs'
+        if (slugArray[0] === 'pg') {
+            if (slugArray.length === 2) {
+                return `pg-${slugArray[1]}`; // e.g., 'pg-msc-cs'
+            }
+            return 'pg';
         }
-        return 'ug';
     }
     return 'all';
 };
 
 const getTitleFromSlug = (slug: string | string[]): string => {
     const slugArray = Array.isArray(slug) ? slug : [slug];
-    if (slugArray.length === 1) {
-        if (slugArray[0] === 'ug') return 'Undergraduate Announcements';
-        if (slugArray[0] === 'pg') return 'Postgraduate Announcements';
-    }
-    if (slugArray.length > 0 && slugArray[0] === 'engineering') {
-        if (slugArray.length === 2) {
-            if (slugArray[1] === 'cs') return 'Computer Science Engineering';
-            if (slugArray[1] === 'mechanical') return 'Mechanical Engineering';
-            if (slugArray[1] === 'electrical') return 'Electrical Engineering';
+     if (slugArray.length > 0) {
+        if (slugArray[0] === 'engineering') {
+            if (slugArray.length === 2) {
+                if (slugArray[1] === 'cs') return 'Computer Science Engineering';
+                if (slugArray[1] === 'mechanical') return 'Mechanical Engineering';
+                if (slugArray[1] === 'electrical') return 'Electrical Engineering';
+            }
+            return 'Engineering Announcements';
         }
-        return 'Engineering Announcements';
-    }
-    if (slugArray.length > 0 && slugArray[0] === 'ug') {
-        if (slugArray.length === 2) {
-            if (slugArray[1] === 'bsc-cs') return 'B.Sc. in Computer Science';
-            if (slugArray[1] === 'bca') return 'BCA';
-            if (slugArray[1] === 'bsc-physics') return 'B.Sc. in Physics';
-            if (slugArray[1] === 'bsc-math') return 'B.Sc. in Math';
-            if (slugArray[1] === 'bsc-zoology') return 'B.Sc. in Zoology';
-            if (slugArray[1] === 'bsc-botany') return 'B.Sc. in Botany';
+        if (slugArray[0] === 'ug') {
+            if (slugArray.length === 2) {
+                if (slugArray[1] === 'bsc-cs') return 'B.Sc. in Computer Science';
+                if (slugArray[1] === 'bca') return 'BCA';
+                if (slugArray[1] === 'bsc-physics') return 'B.Sc. in Physics';
+                if (slugArray[1] === 'bsc-math') return 'B.Sc. in Math';
+                if (slugArray[1] === 'bsc-zoology') return 'B.Sc. in Zoology';
+                if (slugArray[1] === 'bsc-botany') return 'B.Sc. in Botany';
+            }
+            return 'Undergraduate Announcements';
         }
-        return 'Undergraduate Announcements';
+        if (slugArray[0] === 'pg') {
+             if (slugArray.length === 2) {
+                if (slugArray[1] === 'msc-cs') return 'M.Sc. in Computer Science';
+                if (slugArray[1] === 'mca') return 'MCA';
+                if (slugArray[1] === 'msc-physics') return 'M.Sc. in Physics';
+                if (slugArray[1] === 'msc-math') return 'M.Sc. in Math';
+                if (slugArray[1] === 'msc-zoology') return 'M.Sc. in Zoology';
+                if (slugArray[1] === 'msc-botany') return 'M.Sc. in Botany';
+            }
+            return 'Postgraduate Announcements';
+        }
     }
     return 'All Announcements';
 }
@@ -74,10 +86,13 @@ export default function DegreePage() {
     if (audience.startsWith('ug-')) {
         return ann.targetAudience === audience || ann.targetAudience === 'ug' || ann.targetAudience === 'all';
     }
-    if (audience === 'ug' || audience === 'pg' || audience === 'engineering') {
-        return ann.targetAudience === audience || ann.targetAudience === 'all';
+    if (audience.startsWith('pg-')) {
+        return ann.targetAudience === audience || ann.targetAudience === 'pg' || ann.targetAudience === 'all';
     }
-    return ann.targetAudience === audience;
+    if (audience === 'ug' || audience === 'pg' || audience === 'engineering') {
+        return ann.targetAudience?.startsWith(audience) || ann.targetAudience === 'all';
+    }
+    return ann.targetAudience === 'all';
   });
 
   return (
