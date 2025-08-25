@@ -6,7 +6,7 @@ export type Announcement = {
     name: string;
     avatarUrl: string;
   };
-  category: 'Events' | 'Deadlines' | 'General' | 'Sports';
+  category: 'Events' | 'Deadlines' | 'General' | 'Sports' | 'Examination';
   createdAt: string;
   read: boolean;
   attachments?: { name: string; url: string }[];

@@ -47,6 +47,16 @@ export const announcements: Announcement[] = [
     createdAt: '2024-07-29T16:00:00Z',
     read: true,
   },
+   {
+    id: '9',
+    title: 'Mid-Term Examination Schedule',
+    content: 'The schedule for the upcoming mid-term examinations has been released. Exams will commence on September 22nd and conclude on October 5th. Please find the detailed timetable attached. All students are advised to check their respective schedules and report any clashes to the examination office by September 15th.',
+    author: { name: 'Examination Office', avatarUrl: 'https://placehold.co/40x40.png' },
+    category: 'Examination',
+    createdAt: '2024-08-20T10:00:00Z',
+    read: false,
+    attachments: [{ name: 'Mid_Term_Schedule.pdf', url: '#' }],
+  },
   {
     id: '6',
     title: 'Call for Volunteers: Annual Blood Drive',

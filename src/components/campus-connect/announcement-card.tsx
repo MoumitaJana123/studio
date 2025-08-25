@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { Announcement } from '@/lib/types';
 import { formatDistanceToNow } from 'date-fns';
-import { Calendar, Clock, Megaphone, Trophy, Bookmark } from 'lucide-react';
+import { Calendar, Clock, Megaphone, Trophy, Bookmark, FileText } from 'lucide-react';
 import { AnnouncementDetail } from './announcement-detail';
 import { Button } from '../ui/button';
 import { useSavedAnnouncements } from '@/hooks/use-saved-announcements';
@@ -16,6 +16,7 @@ const categoryDetails: { [key: string]: { icon: React.ReactNode; variant: "defau
   Deadlines: { icon: <Clock className="h-4 w-4 mr-1" />, variant: 'destructive' },
   General: { icon: <Megaphone className="h-4 w-4 mr-1" />, variant: 'secondary' },
   Sports: { icon: <Trophy className="h-4 w-4 mr-1" />, variant: 'outline' },
+  Examination: { icon: <FileText className="h-4 w-4 mr-1" />, variant: 'default' },
 };
 
 export const AnnouncementCard = ({ announcement }: { announcement: Announcement }) => {

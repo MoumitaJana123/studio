@@ -95,6 +95,7 @@ export const AnnouncementList: FC<AnnouncementListProps> = ({ initialAnnouncemen
             <SelectItem value="Deadlines">Deadlines</SelectItem>
             <SelectItem value="General">General</SelectItem>
             <SelectItem value="Sports">Sports</SelectItem>
+            <SelectItem value="Examination">Examination</SelectItem>
           </SelectContent>
         </Select>
       </div>

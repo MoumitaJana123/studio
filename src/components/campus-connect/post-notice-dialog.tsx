@@ -21,7 +21,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
   content: z.string().min(50, 'Content must be at least 50 characters long.'),
-  category: z.enum(['Events', 'Deadlines', 'General', 'Sports']),
+  category: z.enum(['Events', 'Deadlines', 'General', 'Sports', 'Examination']),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -114,6 +114,7 @@ export const PostNoticeDialog = ({ isOpen, onOpenChange, onPost }: PostNoticeDia
                       <SelectItem value="Events">Events</SelectItem>
                       <SelectItem value="Deadlines">Deadlines</SelectItem>
                       <SelectItem value="Sports">Sports</SelectItem>
+                      <SelectItem value="Examination">Examination</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
