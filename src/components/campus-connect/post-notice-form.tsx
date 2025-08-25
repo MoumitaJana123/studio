@@ -19,7 +19,7 @@ const formSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
   content: z.string().min(50, 'Content must be at least 50 characters long.'),
   category: z.enum(['Events', 'Deadlines', 'General', 'Sports', 'Examination']),
-  targetStudent: z.string().optional(),
+  targetAudience: z.string().optional(),
   engineeringBranches: z.array(z.string()).optional(),
   ugBranches: z.array(z.string()).optional(),
   pgBranches: z.array(z.string()).optional(),
@@ -67,53 +67,53 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
       title: '',
       content: '',
       category: 'General',
-      targetStudent: defaultStudentTarget,
+      targetAudience: defaultStudentTarget,
       engineeringBranches: [],
       ugBranches: [],
       pgBranches: [],
     },
   });
 
-  const targetStudentValue = form.watch('targetStudent');
+  const targetAudienceValue = form.watch('targetAudience');
 
   useEffect(() => {
-    form.setValue('targetStudent', defaultStudentTarget);
+    form.setValue('targetAudience', defaultStudentTarget);
   }, [defaultStudentTarget, form]);
   
   useEffect(() => {
-      if(targetStudentValue === 'all-departments') {
+      if(targetAudienceValue === 'all-departments') {
         form.setValue('engineeringBranches', engineeringBranchesList.map(b => b.id));
         form.setValue('ugBranches', ugBranchesList.map(b => b.id));
         form.setValue('pgBranches', pgBranchesList.map(b => b.id));
       }
-  }, [targetStudentValue, form])
+  }, [targetAudienceValue, form])
 
 
-  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt' | 'targetAudience'> & { targetStudent?: string; engineeringBranches?: string[], ugBranches?: string[], pgBranches?: string[] }) => {
-    const { targetStudent, engineeringBranches, ugBranches, pgBranches, ...rest } = newAnnouncement;
+  const handlePost = (newAnnouncement: Omit<Announcement, 'id' | 'createdAt'> & { targetAudience?: string; engineeringBranches?: string[], ugBranches?: string[], pgBranches?: string[] }) => {
+    const { targetAudience, engineeringBranches, ugBranches, pgBranches, ...rest } = newAnnouncement;
     
     let audiences: string[] = [];
-    if (targetStudent === 'all-departments') {
+    if (targetAudience === 'all-departments') {
       if (engineeringBranches) audiences.push(...engineeringBranches);
       if (ugBranches) audiences.push(...ugBranches);
       if (pgBranches) audiences.push(...pgBranches);
-    } else if (targetStudent === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
+    } else if (targetAudience === 'engineering' && engineeringBranches && engineeringBranches.length > 0) {
         audiences = engineeringBranches;
         if (engineeringBranches.length === engineeringBranchesList.length) {
             audiences.push('engineering');
         }
-    } else if (targetStudent === 'ug' && ugBranches && ugBranches.length > 0) {
+    } else if (targetAudience === 'ug' && ugBranches && ugBranches.length > 0) {
         audiences = ugBranches;
         if (ugBranches.length === ugBranchesList.length) {
             audiences.push('ug');
         }
-    } else if (targetStudent === 'pg' && pgBranches && pgBranches.length > 0) {
+    } else if (targetAudience === 'pg' && pgBranches && pgBranches.length > 0) {
         audiences = pgBranches;
         if (pgBranches.length === pgBranchesList.length) {
             audiences.push('pg');
         }
-    } else if (targetStudent) {
-        audiences.push(targetStudent);
+    } else if (targetAudience) {
+        audiences.push(targetAudience);
     }
 
     if (audiences.length === 0) audiences.push('all');
@@ -133,7 +133,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
         title: '',
         content: '',
         category: 'General',
-        targetStudent: defaultStudentTarget,
+        targetAudience: defaultStudentTarget,
         engineeringBranches: [],
         ugBranches: [],
         pgBranches: [],
@@ -207,10 +207,10 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
             />
             <FormField
             control={form.control}
-            name="targetStudent"
+            name="targetAudience"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Target Student</FormLabel>
+                <FormLabel>Target Audience</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
@@ -230,7 +230,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
             )}
             />
 
-            {(targetStudentValue === 'engineering' || targetStudentValue === 'all-departments') && (
+            {(targetAudienceValue === 'engineering' || targetAudienceValue === 'all-departments') && (
                  <FormField
                     control={form.control}
                     name="engineeringBranches"
@@ -278,7 +278,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                 />
             )}
 
-            {(targetStudentValue === 'ug' || targetStudentValue === 'all-departments') && (
+            {(targetAudienceValue === 'ug' || targetAudienceValue === 'all-departments') && (
                 <FormField
                     control={form.control}
                     name="ugBranches"
@@ -326,7 +326,7 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
                 />
             )}
 
-            {(targetStudentValue === 'pg' || targetStudentValue === 'all-departments') && (
+            {(targetAudienceValue === 'pg' || targetAudienceValue === 'all-departments') && (
                 <FormField
                     control={form.control}
                     name="pgBranches"
@@ -381,5 +381,8 @@ export const PostNoticeForm = ({ defaultStudentTarget = 'all', onPost, inCard = 
     </Form>
   );
 
-  return <ScrollArea className="h-full pr-6">{FormContent}</ScrollArea>;
+  const Container = inCard ? 'div' : ScrollArea;
+  const props = inCard ? {} : { className: "h-full pr-6" };
+
+  return <Container {...props}>{FormContent}</Container>;
 };
